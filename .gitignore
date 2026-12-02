@@ -1,0 +1,19 @@
+# Python virtualenvs & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+.vite/
+
+# Intermediate video build artifacts (keep scripts & final MP4)
+video_builder/audio_parts/
+video_builder/master_audio.wav
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log

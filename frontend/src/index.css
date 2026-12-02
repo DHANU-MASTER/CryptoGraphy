@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #0A0C0F;
+    --bg-panel: #111419;
+    --bg-elevated: #161B22;
+    --border-hairline: #22262E;
+    --accent-action: #2F81F7;
+    --accent-verified: #10B981;
+    --accent-warning: #D29922;
+    --accent-danger: #F85149;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0A0C0F;
+    color: #E6EDF3;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars matching dark workbench */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0C0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #22262E;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #30363D;
+}
