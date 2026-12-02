@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>CryptoGraphy // Product Launch Renderer (1920x1080)</title>
+  <title>CryptoGraphy // 2-Minute Launch Video Renderer (1920x1080)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,7 +20,6 @@
       font-family: 'IBM Plex Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-    .tabular { font-variant-numeric: tabular-nums; }
     .dot-grid {
       background-color: #0A0C0F;
       background-image: radial-gradient(#22262E 1.2px, transparent 1.2px);
@@ -64,25 +63,24 @@
       border-radius: 4px;
       font-weight: 600;
     }
-    /* Caption bar */
+    /* Dedicated bottom caption bar that never covers content */
     #caption-wrap {
       position: absolute;
-      left: 0; right: 0; bottom: 28px;
+      left: 0; right: 0; bottom: 0;
+      height: 54px;
+      background: #0A0C0F;
+      border-top: 1px solid #22262E;
       display: flex;
+      align-items: center;
       justify-content: center;
       pointer-events: none;
       z-index: 90;
     }
     #caption-box {
-      background: #111419;
-      border: 1px solid #22262E;
-      border-radius: 4px;
-      padding: 10px 22px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 20px;
+      font-size: 18px;
       color: #E6EDF3;
       letter-spacing: 0.01em;
-      display: none;
     }
     /* Cursor */
     #cursor {
@@ -119,9 +117,8 @@
 <div class="stage">
 
   <!-- ==================== SCENE 1: WELCOME SCREEN ==================== -->
-  <div id="scene-welcome" class="layer dot-grid" style="display:flex; flex-direction:column;">
-    <!-- Top Telemetry Bar -->
-    <div style="height:52px; background:#111419; border-bottom:1px solid #22262E; padding:0 28px; display:flex; align-items:center; justify-content:space-between;">
+  <div id="scene-welcome" class="layer dot-grid" style="display:flex; flex-direction:column; padding-bottom:54px;">
+    <div style="height:50px; background:#111419; border-bottom:1px solid #22262E; padding:0 28px; display:flex; align-items:center; justify-content:space-between;">
       <div class="mono" style="font-size:15px; font-weight:600; color:#E6EDF3; letter-spacing:0.06em;">
         UNISYS PS-06 // QUANTUM CRYPTANALYSIS
       </div>
@@ -130,19 +127,19 @@
         <span class="mono" style="font-size:14px; font-weight:600; color:#10B981;">SIMULATOR READY</span>
       </div>
     </div>
-    <!-- Center Welcome Card -->
+
     <div id="welcome-cam" style="flex:1; display:flex; align-items:center; justify-content:center; transform-origin:center center;">
-      <div class="panel" style="width:820px; padding:56px 60px; display:flex; flex-direction:column; gap:26px;">
+      <div class="panel" style="width:860px; padding:52px 58px; display:flex; flex-direction:column; gap:24px;">
         <div style="display:flex; align-items:center; justify-content:space-between;">
           <span class="mono" style="font-size:13px; color:#8B949E; letter-spacing:0.08em;">QISKIT AER // LIVE SHOR WORKBENCH</span>
-          <span class="mono" style="font-size:13px; color:#2F81F7; border:1px solid #2F81F7; padding:2px 10px; border-radius:4px;">v2.6 ENGINE</span>
+          <span class="mono" style="font-size:13px; color:#2F81F7; border:1px solid #2F81F7; padding:3px 10px; border-radius:4px;">HARVEST NOW, FORGE LATER</span>
         </div>
         <div>
-          <h1 style="font-size:64px; font-weight:700; letter-spacing:-0.02em; color:#FFFFFF; line-height:1.05;">
+          <h1 style="font-size:66px; font-weight:700; letter-spacing:-0.02em; color:#FFFFFF; line-height:1.05;">
             CryptoGraphy
           </h1>
-          <p style="font-size:22px; color:#8B949E; margin-top:14px; line-height:1.45;">
-            Harvest Now, Forge Later — Breaking Weak RSA JWT Authentication with Dynamic Quantum Phase Estimation &amp; Post-Quantum Lattice Defense.
+          <p style="font-size:21px; color:#8B949E; margin-top:14px; line-height:1.45;">
+            Live Shor&apos;s Algorithm RSA key recovery, cryptographic JWT forgery, and NIST FIPS 204 Post-Quantum Lattice verification.
           </p>
         </div>
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
@@ -152,15 +149,15 @@
           </div>
           <div class="elevated" style="padding:14px 16px;">
             <div class="mono" style="font-size:11px; color:#8B949E;">QUANTUM ENGINE</div>
-            <div class="mono" style="font-size:16px; color:#2F81F7; font-weight:600; margin-top:4px;">Shor QPE (14q)</div>
+            <div class="mono" style="font-size:16px; color:#2F81F7; font-weight:600; margin-top:4px;">Shor QPE (14q Aer)</div>
           </div>
           <div class="elevated" style="padding:14px 16px;">
-            <div class="mono" style="font-size:11px; color:#8B949E;">MITIGATION</div>
+            <div class="mono" style="font-size:11px; color:#8B949E;">PQC MITIGATION</div>
             <div class="mono" style="font-size:16px; color:#10B981; font-weight:600; margin-top:4px;">ML-DSA FIPS 204</div>
           </div>
         </div>
         <div style="padding-top:8px; display:flex; align-items:center; justify-content:space-between;">
-          <div class="mono" style="font-size:13px; color:#6E7681;">1080P TELEMETRY // ZERO HARDCODED FACTORS</div>
+          <div class="mono" style="font-size:13px; color:#6E7681;">QFT PERIOD FINDING | DYNAMIC UNITARY SYNTHESIS | NIST FIPS 204</div>
           <div id="btn-launch" class="btn-blue" style="padding:14px 28px; font-size:18px; display:inline-flex; align-items:center; gap:10px;">
             <span>Launch Workbench →</span>
           </div>
@@ -170,183 +167,187 @@
   </div>
 
   <!-- ==================== SCENES 2-5: WORKBENCH ==================== -->
-  <div id="scene-workbench" class="layer" style="flex-direction:column; background:#0A0C0F;">
+  <div id="scene-workbench" class="layer" style="flex-direction:column; background:#0A0C0F; padding-bottom:54px;">
     <!-- Top Bar -->
-    <div id="wb-topbar" style="height:56px; background:#111419; border-bottom:1px solid #22262E; padding:0 22px; display:flex; align-items:center; justify-content:space-between; z-index:20;">
+    <div style="height:50px; background:#111419; border-bottom:1px solid #22262E; padding:0 22px; display:flex; align-items:center; justify-content:space-between; z-index:20;">
       <div style="display:flex; align-items:center; gap:12px;">
         <div style="width:10px; height:10px; border-radius:50%; background:#2F81F7;"></div>
-        <span class="mono" style="font-size:16px; font-weight:600; color:#E6EDF3; letter-spacing:0.05em;">
+        <span class="mono" style="font-size:15px; font-weight:600; color:#E6EDF3; letter-spacing:0.05em;">
           CryptoGraphy // QUANTUM JWT CRYPTANALYSIS
         </span>
       </div>
       <!-- Center Tabs -->
       <div style="display:flex; background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:3px; gap:4px;">
-        <div id="tab-hijack" class="mono" style="padding:6px 16px; font-size:13px; border-radius:4px; background:#161B22; color:#E6EDF3; border:1px solid #22262E;">Live Hijack</div>
-        <div id="tab-circuit" class="mono" style="padding:6px 16px; font-size:13px; border-radius:4px; color:#8B949E;">Circuit &amp; QFT</div>
-        <div id="tab-scale" class="mono" style="padding:6px 16px; font-size:13px; border-radius:4px; color:#8B949E;">Scalability Lab</div>
+        <div id="tab-hijack" class="mono" style="padding:6px 16px; font-size:13px; border-radius:4px;">Live Hijack</div>
+        <div id="tab-circuit" class="mono" style="padding:6px 16px; font-size:13px; border-radius:4px;">Circuit &amp; QFT</div>
+        <div id="tab-scale" class="mono" style="padding:6px 16px; font-size:13px; border-radius:4px;">Scalability Lab</div>
       </div>
       <!-- Right Controls -->
       <div style="display:flex; align-items:center; gap:12px;">
         <div class="elevated mono" style="padding:6px 12px; font-size:13px; color:#E6EDF3;">
-          N = <span style="font-weight:700;">55</span> (e=7)
+          N = <span style="font-weight:700;">55</span> <span style="color:#8B949E;">| e=7</span>
         </div>
-        <div id="pqc-toggle" class="mono" style="padding:7px 14px; font-size:13px; font-weight:700; border-radius:4px; background:rgba(248,81,73,0.14); border:1px solid #F85149; color:#F85149; display:flex; align-items:center; gap:8px;">
+        <div id="pqc-toggle" class="mono" style="padding:7px 14px; font-size:13px; font-weight:700; border-radius:4px; display:flex; align-items:center; gap:8px;">
           <span id="pqc-shield-icon">▲</span>
           <span id="pqc-toggle-text">VULNERABLE: TOY-RSA</span>
         </div>
       </div>
     </div>
 
+    <!-- Kill-Chain Pipeline Telemetry Strip -->
+    <div style="height:32px; background:#0A0C0F; border-bottom:1px solid #22262E; padding:0 22px; display:flex; align-items:center; justify-content:space-between;">
+      <div id="pipeline-steps" class="mono" style="font-size:12px; display:flex; align-items:center; gap:14px;"></div>
+      <span id="pipeline-right" class="mono" style="font-size:11px; color:#6E7681;">TOY-RSA N=55 (k=5-bit blocks)</span>
+    </div>
+
     <!-- Camera viewport wrapper -->
     <div id="wb-camera-viewport" style="flex:1; position:relative; overflow:hidden;">
-      <div id="wb-camera" style="width:1920px; height:1024px; transform-origin:0 0; display:grid; grid-template-columns:640px 640px 640px;">
+      <div id="wb-camera" style="width:1920px; height:944px; transform-origin:0 0; display:grid; grid-template-columns:640px 640px 640px;">
 
         <!-- PANE 1: VICTIM BANK PORTAL -->
-        <div id="pane-1" style="background:#111419; border-right:1px solid #22262E; display:flex; flex-direction:column;">
-          <div style="height:44px; padding:0 18px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
+        <div style="background:#111419; border-right:1px solid #22262E; display:flex; flex-direction:column;">
+          <div style="height:40px; padding:0 18px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
             <span class="mono" style="font-size:13px; font-weight:600; color:#E6EDF3;">PANE 01 // VICTIM BANK PORTAL</span>
-            <span id="p1-alg-badge" class="mono" style="font-size:11px; padding:2px 8px; border-radius:4px; border:1px solid #D29922; color:#D29922; background:rgba(210,153,34,0.1);">TOY_RSA</span>
+            <span id="p1-alg-badge" class="mono" style="font-size:11px; padding:2px 8px; border-radius:4px;">TOY_RSA</span>
           </div>
-          <div style="padding:18px; display:flex; flex-direction:column; gap:16px;">
+          <div style="padding:16px; display:flex; flex-direction:column; gap:14px;">
             <!-- Auth card -->
-            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:14px; display:flex; flex-direction:column; gap:10px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:15px; font-weight:600;">1. Portal Authentication</span>
+                <span style="font-size:14px; font-weight:600;">1. Portal Authentication</span>
                 <span class="mono" style="font-size:11px; color:#8B949E;">POST /api/victim/login</span>
               </div>
               <div style="display:flex; gap:10px;">
-                <div class="elevated mono" style="flex:1; padding:10px 12px; font-size:14px; color:#E6EDF3;">alice.mercer</div>
-                <div id="btn-signin" class="btn-blue mono" style="padding:10px 16px; font-size:13px; display:flex; align-items:center;">
+                <div class="elevated mono" style="flex:1; padding:9px 12px; font-size:13px; color:#E6EDF3;">alice.mercer</div>
+                <div id="btn-signin" class="btn-blue mono" style="padding:9px 14px; font-size:12px; display:flex; align-items:center;">
                   Sign In as Standard User
                 </div>
               </div>
             </div>
 
             <!-- Session Badge -->
-            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:14px; display:flex; flex-direction:column; gap:10px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:15px; font-weight:600;">Active Session State</span>
-                <span id="role-badge" class="mono" style="font-size:13px; font-weight:700; padding:5px 12px; border-radius:4px; background:#161B22; border:1px solid #22262E; color:#6E7681;">
+                <span style="font-size:14px; font-weight:600;">Active Session State</span>
+                <span id="role-badge" class="mono" style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:4px;">
                   UNAUTHENTICATED
                 </span>
               </div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <div class="elevated" style="padding:12px;">
-                  <div class="mono" style="font-size:11px; color:#8B949E;">ACCOUNT HOLDER</div>
-                  <div id="p1-user" class="mono" style="font-size:15px; color:#E6EDF3; margin-top:4px;">—</div>
+                <div class="elevated" style="padding:10px 12px;">
+                  <div class="mono" style="font-size:10px; color:#8B949E;">ACCOUNT HOLDER</div>
+                  <div id="p1-user" class="mono" style="font-size:14px; color:#E6EDF3; margin-top:3px;">—</div>
                 </div>
-                <div class="elevated" style="padding:12px;">
-                  <div class="mono" style="font-size:11px; color:#8B949E;">BALANCE</div>
-                  <div id="p1-balance" class="mono" style="font-size:16px; font-weight:700; color:#E6EDF3; margin-top:4px;">—</div>
+                <div class="elevated" style="padding:10px 12px;">
+                  <div class="mono" style="font-size:10px; color:#8B949E;">BALANCE</div>
+                  <div id="p1-balance" class="mono" style="font-size:15px; font-weight:700; color:#E6EDF3; margin-top:3px;">—</div>
                 </div>
-                <div class="elevated" style="grid-column:span 2; padding:12px;">
+                <div class="elevated" style="grid-column:span 2; padding:10px 12px;">
                   <div style="display:flex; justify-content:space-between;">
-                    <span class="mono" style="font-size:11px; color:#8B949E;">ENCRYPTED VAULT PIN (TOY-RSA)</span>
-                    <span class="mono" style="font-size:11px; color:#D29922;">SEALED: ****</span>
+                    <span class="mono" style="font-size:10px; color:#8B949E;">ENCRYPTED VAULT PIN (TOY-RSA)</span>
+                    <span class="mono" style="font-size:10px; color:#D29922;">SEALED: ****</span>
                   </div>
-                  <div id="p1-pin-blocks" class="mono" style="font-size:12px; color:#8B949E; margin-top:6px;">Awaiting login...</div>
+                  <div id="p1-pin-blocks" class="mono" style="font-size:12px; color:#8B949E; margin-top:5px;">Awaiting login...</div>
                 </div>
               </div>
             </div>
 
             <!-- Admin Transfer Card -->
-            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:14px; display:flex; flex-direction:column; gap:10px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:15px; font-weight:600;">2. Privileged Admin Vault</span>
+                <span style="font-size:14px; font-weight:600;">2. Privileged Admin Vault</span>
                 <span class="mono" style="font-size:11px; color:#8B949E;">POST /api/victim/admin-transfer</span>
               </div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <div class="elevated" style="padding:10px 12px;">
+                <div class="elevated" style="padding:9px 12px;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">AMOUNT</div>
-                  <div class="mono" style="font-size:15px; color:#E6EDF3; font-weight:600;">₹10,00,000</div>
+                  <div class="mono" style="font-size:14px; color:#E6EDF3; font-weight:600;">₹10,00,000</div>
                 </div>
-                <div class="elevated" style="padding:10px 12px;">
+                <div class="elevated" style="padding:9px 12px;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">RECIPIENT</div>
-                  <div class="mono" style="font-size:14px; color:#E6EDF3;">OFFSHORE-VAULT-09</div>
+                  <div class="mono" style="font-size:13px; color:#E6EDF3;">OFFSHORE-VAULT-09</div>
                 </div>
               </div>
-              <div id="btn-transfer" style="background:#161B22; border:1px solid #30363D; border-radius:4px; padding:12px; text-align:center; font-size:15px; font-weight:600; color:#E6EDF3;">
+              <div id="btn-transfer" style="background:#161B22; border:1px solid #30363D; border-radius:4px; padding:11px; text-align:center; font-size:14px; font-weight:600; color:#E6EDF3;">
                 Admin Transfer (₹10,00,000)
               </div>
-              <!-- Transfer Status Box -->
-              <div id="transfer-status-box" style="display:none; border-radius:4px; padding:14px; font-family:'IBM Plex Mono', monospace;">
-                <div id="transfer-status-title" style="font-size:15px; font-weight:700;"></div>
-                <div id="transfer-status-sub" style="font-size:12px; margin-top:6px; line-height:1.4;"></div>
+              <div id="transfer-status-box" style="display:none; border-radius:4px; padding:12px; font-family:'IBM Plex Mono', monospace;">
+                <div id="transfer-status-title" style="font-size:14px; font-weight:700;"></div>
+                <div id="transfer-status-sub" style="font-size:11px; margin-top:5px; line-height:1.45;"></div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- PANE 2: ATTACKER WIRETAP & SHOR ENGINE -->
-        <div id="pane-2" style="background:#111419; border-right:1px solid #22262E; display:flex; flex-direction:column;">
-          <div style="height:44px; padding:0 18px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
+        <div style="background:#111419; border-right:1px solid #22262E; display:flex; flex-direction:column;">
+          <div style="height:40px; padding:0 18px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
             <span class="mono" style="font-size:13px; font-weight:600; color:#E6EDF3;">PANE 02 // WIRETAP &amp; SHOR ATTACKER</span>
             <span class="mono" style="font-size:11px; color:#2F81F7;">HARVEST NOW, FORGE LATER</span>
           </div>
-          <div style="padding:18px; display:flex; flex-direction:column; gap:14px;">
-            <!-- Public Key Intercepted -->
-            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:14px;">
-              <div class="mono" style="font-size:12px; color:#8B949E; margin-bottom:8px;">INTERCEPTED PUBLIC KEY (NO PRIVATE d)</div>
-              <div id="p2-pubkey" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+          <div style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:12px;">
+              <div class="mono" style="font-size:11px; color:#8B949E; margin-bottom:8px;">INTERCEPTED PUBLIC KEY (NO PRIVATE p, q, d)</div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
                 <div class="elevated" style="padding:8px 10px;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">MODULUS N</div>
-                  <div class="mono" style="font-size:18px; font-weight:700; color:#E6EDF3;">55</div>
+                  <div class="mono" style="font-size:17px; font-weight:700; color:#E6EDF3;">55</div>
                 </div>
                 <div class="elevated" style="padding:8px 10px;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">EXPONENT e</div>
-                  <div class="mono" style="font-size:18px; font-weight:700; color:#E6EDF3;">7</div>
+                  <div class="mono" style="font-size:17px; font-weight:700; color:#E6EDF3;">7</div>
                 </div>
                 <div class="elevated" style="padding:8px 10px;">
-                  <div class="mono" style="font-size:10px; color:#8B949E;">BLOCK k</div>
-                  <div class="mono" style="font-size:18px; font-weight:700; color:#E6EDF3;">5-bit</div>
+                  <div class="mono" style="font-size:10px; color:#8B949E;">BLOCK WIDTH</div>
+                  <div class="mono" style="font-size:17px; font-weight:700; color:#E6EDF3;">5-bit</div>
                 </div>
               </div>
             </div>
 
-            <!-- Intercepted JWT -->
-            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:14px;">
-              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
-                <span class="mono" style="font-size:12px; color:#8B949E;">INTERCEPTED WIRE JWT</span>
-                <span class="mono" style="font-size:11px;">
+            <div style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span class="mono" style="font-size:11px; color:#8B949E;">INTERCEPTED WIRE JWT</span>
+                <span class="mono" style="font-size:10px;">
                   <span style="color:#2F81F7;">HEADER</span> · <span style="color:#D29922;">PAYLOAD</span> · <span style="color:#10B981;">SIG</span>
                 </span>
               </div>
-              <div id="p2-jwt-box" class="elevated mono" style="padding:10px; font-size:12px; word-break:break-all; line-height:1.5; min-height:74px; color:#6E7681;">
-                Listening on network interface eth0...
+              <div id="p2-jwt-box" class="elevated mono" style="padding:9px; font-size:11px; word-break:break-all; line-height:1.45; min-height:66px; color:#6E7681;">
+                Listening on wiretap interface eth0...
+              </div>
+              <div id="p2-decoded-box" class="elevated mono" style="padding:7px 9px; font-size:10px; color:#8B949E; margin-top:6px; display:none;">
+                Decoded: {"user":"alice.mercer","role":"USER","balance":500}
               </div>
             </div>
 
-            <!-- Run Attack Button -->
-            <div id="btn-run-shor" class="btn-blue mono" style="padding:13px; text-align:center; font-size:15px;">
-              Run Shor's Quantum Attack
+            <div id="btn-run-shor" class="btn-blue mono" style="padding:12px; text-align:center; font-size:14px;">
+              Run Shor&apos;s Quantum Attack
             </div>
 
-            <!-- Recovered Keys & Forgery Box -->
-            <div id="p2-recovery-box" style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:14px; display:flex; flex-direction:column; gap:10px; opacity:0.35;">
-              <div class="mono" style="font-size:12px; font-weight:700; color:#F85149;">QUANTUM RECOVERY &amp; JWT FORGERY</div>
+            <div id="p2-recovery-box" style="background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:12px; display:flex; flex-direction:column; gap:9px; opacity:0.35;">
+              <div class="mono" style="font-size:11px; font-weight:700; color:#F85149;">QUANTUM RECOVERY &amp; ADMIN JWT FORGERY</div>
               <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
-                <div class="elevated" style="padding:8px; text-align:center;">
+                <div class="elevated" style="padding:7px; text-align:center;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">PERIOD r</div>
-                  <div id="rec-r" class="mono" style="font-size:17px; font-weight:700; color:#2F81F7;">—</div>
+                  <div id="rec-r" class="mono" style="font-size:16px; font-weight:700; color:#2F81F7;">—</div>
                 </div>
-                <div class="elevated" style="padding:8px; text-align:center;">
+                <div class="elevated" style="padding:7px; text-align:center;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">FACTORS</div>
-                  <div id="rec-pq" class="mono" style="font-size:17px; font-weight:700; color:#10B981;">—</div>
+                  <div id="rec-pq" class="mono" style="font-size:16px; font-weight:700; color:#10B981;">—</div>
                 </div>
-                <div class="elevated" style="padding:8px; text-align:center;">
+                <div class="elevated" style="padding:7px; text-align:center;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">KEY d</div>
-                  <div id="rec-d" class="mono" style="font-size:17px; font-weight:700; color:#F85149;">—</div>
+                  <div id="rec-d" class="mono" style="font-size:16px; font-weight:700; color:#F85149;">—</div>
                 </div>
-                <div class="elevated" style="padding:8px; text-align:center;">
+                <div class="elevated" style="padding:7px; text-align:center;">
                   <div class="mono" style="font-size:10px; color:#8B949E;">PIN</div>
-                  <div id="rec-pin" class="mono" style="font-size:17px; font-weight:700; color:#D29922;">—</div>
+                  <div id="rec-pin" class="mono" style="font-size:16px; font-weight:700; color:#D29922;">—</div>
                 </div>
               </div>
-              <div class="elevated mono" style="padding:10px; font-size:12px; color:#F85149; word-break:break-all; line-height:1.4;">
-                <div style="color:#8B949E; font-size:10px; margin-bottom:4px;">FORGED PAYLOAD: {"user":"alice.mercer","role":"ADMIN"}</div>
+              <div class="elevated mono" style="padding:8px 10px; font-size:11px; color:#F85149; word-break:break-all; line-height:1.4;">
+                <div style="color:#8B949E; font-size:10px; margin-bottom:3px;">FORGED: {"user":"alice.mercer","role":"ADMIN","clearance":"ROOT"}</div>
                 <span id="forged-jwt-text">Awaiting Shor factor recovery...</span>
               </div>
-              <div id="btn-inject" class="btn-red mono" style="padding:12px; text-align:center; font-size:14px;">
+              <div id="btn-inject" class="btn-red mono" style="padding:11px; text-align:center; font-size:13px;">
                 Inject Forged Admin JWT into Victim →
               </div>
             </div>
@@ -354,54 +355,67 @@
         </div>
 
         <!-- PANE 3: MONOSPACE TERMINAL -->
-        <div id="pane-3" style="background:#0A0C0F; display:flex; flex-direction:column;">
-          <div style="height:44px; padding:0 18px; background:#111419; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
+        <div style="background:#0A0C0F; display:flex; flex-direction:column;">
+          <div style="height:40px; padding:0 18px; background:#111419; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
             <span class="mono" style="font-size:13px; font-weight:600; color:#E6EDF3;">PANE 03 // EXECUTION TERMINAL &amp; MATH TRACE</span>
             <span class="mono" style="font-size:11px; color:#10B981;">AER SIMULATOR</span>
           </div>
-          <div id="terminal-lines" class="mono" style="padding:16px; font-size:13px; line-height:1.65; color:#E6EDF3; display:flex; flex-direction:column; gap:8px;">
+          <div id="terminal-lines" class="mono" style="padding:16px; font-size:12.5px; line-height:1.6; color:#E6EDF3; display:flex; flex-direction:column; gap:8px;">
           </div>
         </div>
       </div>
 
       <!-- SCENE 3 OVERLAY: SPLIT QISKIT CIRCUIT + QFT HISTOGRAM + TERMINAL -->
-      <div id="scene3-split" style="position:absolute; inset:0; background:#0A0C0F; display:none; grid-template-columns:1240px 680px;">
-        <!-- Left column: Circuit top + Histogram bottom -->
+      <div id="scene3-split" style="position:absolute; inset:0; background:#0A0C0F; display:none; grid-template-columns:1220px 700px;">
         <div style="border-right:1px solid #22262E; display:flex; flex-direction:column;">
-          <!-- Qiskit Circuit -->
-          <div style="height:460px; background:#111419; border-bottom:1px solid #22262E; display:flex; flex-direction:column;">
-            <div style="height:42px; padding:0 20px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
-              <span class="mono" style="font-size:14px; font-weight:600; color:#E6EDF3;">QISKIT SHOR CIRCUIT // N=55, a=2 (14 QUBITS: 8c + 6t)</span>
-              <span id="s3-gate-stage" class="mono" style="font-size:13px; color:#2F81F7; font-weight:600;">INITIALIZING</span>
+          <div style="height:430px; background:#111419; border-bottom:1px solid #22262E; display:flex; flex-direction:column;">
+            <div style="height:40px; padding:0 20px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
+              <span class="mono" style="font-size:13px; font-weight:600; color:#E6EDF3;">QISKIT SHOR CIRCUIT // N=55, a=2 (14 QUBITS: 8c + 6t)</span>
+              <span id="s3-gate-stage" class="mono" style="font-size:12px; color:#2F81F7; font-weight:700;">INITIALIZING</span>
             </div>
-            <div style="flex:1; padding:16px 24px; background:#0A0C0F;">
-              <svg id="circuit-svg" viewBox="0 0 1180 370" width="100%" height="100%"></svg>
+            <div style="flex:1; padding:12px 20px; background:#0A0C0F;">
+              <svg id="circuit-svg" viewBox="0 0 1180 355" width="100%" height="100%"></svg>
             </div>
           </div>
-          <!-- QFT Histogram -->
           <div style="flex:1; background:#111419; display:flex; flex-direction:column;">
-            <div style="height:42px; padding:0 20px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
-              <span class="mono" style="font-size:14px; font-weight:600; color:#E6EDF3;">RECHARTS QFT PROBABILITY HISTOGRAM (1024 SHOTS)</span>
-              <span class="mono" style="font-size:13px; color:#10B981; font-weight:700;">PERIOD LOCK: r = 20</span>
+            <div style="height:40px; padding:0 20px; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
+              <span class="mono" style="font-size:13px; font-weight:600; color:#E6EDF3;">RECHARTS QFT PROBABILITY HISTOGRAM (1024 SHOTS)</span>
+              <span class="mono" style="font-size:12px; color:#10B981; font-weight:700;">PERIOD LOCK: r = 20</span>
             </div>
-            <div style="flex:1; padding:16px 24px; background:#0A0C0F;">
-              <svg id="hist-svg" viewBox="0 0 1180 440" width="100%" height="100%"></svg>
+            <div style="flex:1; padding:10px 20px; background:#0A0C0F;">
+              <svg id="hist-svg" viewBox="0 0 1180 430" width="100%" height="100%"></svg>
             </div>
           </div>
         </div>
-        <!-- Right column: Live Math Terminal -->
         <div style="background:#0A0C0F; display:flex; flex-direction:column;">
-          <div style="height:42px; padding:0 20px; background:#111419; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
-            <span class="mono" style="font-size:14px; font-weight:600; color:#E6EDF3;">SHOR POST-PROCESSING TERMINAL</span>
+          <div style="height:40px; padding:0 20px; background:#111419; border-bottom:1px solid #22262E; display:flex; align-items:center; justify-content:space-between;">
+            <span class="mono" style="font-size:13px; font-weight:600; color:#E6EDF3;">CONTINUED FRACTIONS &amp; KEY RECOVERY</span>
             <span class="mono" style="font-size:12px; color:#10B981;">LIVE MATH</span>
           </div>
-          <div id="s3-terminal" class="mono" style="padding:20px; font-size:15px; line-height:1.75; display:flex; flex-direction:column; gap:10px;"></div>
+          <div id="s3-terminal" class="mono" style="padding:18px 20px; font-size:14.5px; line-height:1.72; display:flex; flex-direction:column; gap:9px;"></div>
         </div>
       </div>
 
-      <!-- SCENE 5A OVERLAY: SCALABILITY LAB -->
-      <div id="scene5-scale" style="position:absolute; inset:0; background:#0A0C0F; display:none; flex-direction:column; padding:24px 32px; gap:18px;">
-        <div class="panel" style="padding:18px 24px; display:flex; align-items:center; justify-content:space-between;">
+      <!-- SCENE 5A-1 OVERLAY: IDEAL VS NOISY DECOHERENCE COMPARISON -->
+      <div id="scene5-noise" style="position:absolute; inset:0; background:#0A0C0F; display:none; flex-direction:column; padding:24px 36px; gap:16px;">
+        <div class="panel" style="padding:16px 24px; display:flex; align-items:center; justify-content:space-between;">
+          <div>
+            <div class="mono" style="font-size:16px; font-weight:700; color:#E6EDF3;">CIRCUIT &amp; QFT INSPECTOR // IDEAL (0%) VS. NOISY (2.0% DEPOLARIZING)</div>
+            <div style="font-size:14px; color:#8B949E; margin-top:4px;">Qiskit AerSimulator NoiseModel with 1-qubit &amp; 2-qubit depolarizing channels on N=55, a=2</div>
+          </div>
+          <div class="mono" style="display:flex; gap:20px; font-size:14px;">
+            <span style="color:#10B981;">■ Ideal (0.0% noise)</span>
+            <span style="color:#D29922;">■ Noisy (2.0% depol.)</span>
+          </div>
+        </div>
+        <div class="panel" style="flex:1; padding:20px 24px; background:#111419; display:flex; flex-direction:column;">
+          <svg id="noise-compare-svg" viewBox="0 0 1800 690" width="100%" height="100%"></svg>
+        </div>
+      </div>
+
+      <!-- SCENE 5A-2 OVERLAY: SCALABILITY LAB -->
+      <div id="scene5-scale" style="position:absolute; inset:0; background:#0A0C0F; display:none; flex-direction:column; padding:22px 32px; gap:16px;">
+        <div class="panel" style="padding:16px 24px; display:flex; align-items:center; justify-content:space-between;">
           <div>
             <div class="mono" style="font-size:16px; font-weight:700; color:#E6EDF3;">SCALABILITY LAB // CLASSICAL GNFS VS. QUANTUM O((log N)³)</div>
             <div style="font-size:14px; color:#8B949E; margin-top:4px;">Key-size sweep from 6-bit Toy RSA to production RSA-2048</div>
@@ -416,74 +430,74 @@
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
-          <div class="panel" style="padding:16px 20px;">
-            <div class="mono" style="font-size:12px; color:#8B949E;">LOGICAL QUBITS (2n+3)</div>
-            <div id="sc-logical" class="mono" style="font-size:28px; font-weight:700; color:#E6EDF3; margin-top:6px;">15</div>
+          <div class="panel" style="padding:14px 18px;">
+            <div class="mono" style="font-size:11px; color:#8B949E;">LOGICAL QUBITS (2n+3)</div>
+            <div id="sc-logical" class="mono" style="font-size:26px; font-weight:700; color:#E6EDF3; margin-top:5px;">15</div>
           </div>
-          <div class="panel" style="padding:16px 20px;">
-            <div class="mono" style="font-size:12px; color:#8B949E;">SURFACE-CODE PHYSICAL</div>
-            <div id="sc-surface" class="mono" style="font-size:28px; font-weight:700; color:#D29922; margin-top:6px;">7,200</div>
+          <div class="panel" style="padding:14px 18px;">
+            <div class="mono" style="font-size:11px; color:#8B949E;">SURFACE-CODE PHYSICAL</div>
+            <div id="sc-surface" class="mono" style="font-size:26px; font-weight:700; color:#D29922; margin-top:5px;">7,200</div>
           </div>
-          <div class="panel" style="padding:16px 20px;">
-            <div class="mono" style="font-size:12px; color:#8B949E;">qLDPC / CAT PHYSICAL</div>
-            <div id="sc-qldpc" class="mono" style="font-size:28px; font-weight:700; color:#10B981; margin-top:6px;">15</div>
+          <div class="panel" style="padding:14px 18px;">
+            <div class="mono" style="font-size:11px; color:#8B949E;">qLDPC / CAT PHYSICAL</div>
+            <div id="sc-qldpc" class="mono" style="font-size:26px; font-weight:700; color:#10B981; margin-top:5px;">15</div>
           </div>
-          <div class="panel" style="padding:16px 20px;">
-            <div class="mono" style="font-size:12px; color:#8B949E;">LAPTOP 16 GB STATEVECTOR RAM</div>
-            <div id="sc-ram" class="mono" style="font-size:20px; font-weight:700; color:#10B981; margin-top:8px;">0.50 MB (FITS)</div>
+          <div class="panel" style="padding:14px 18px;">
+            <div class="mono" style="font-size:11px; color:#8B949E;">LAPTOP 16 GB STATEVECTOR RAM</div>
+            <div id="sc-ram" class="mono" style="font-size:19px; font-weight:700; color:#10B981; margin-top:7px;">0.50 MB (FITS)</div>
           </div>
         </div>
 
-        <div class="panel" style="flex:1; padding:18px 24px; display:flex; flex-direction:column;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
-            <span class="mono" style="font-size:14px; font-weight:600; color:#E6EDF3;">EXPONENTIAL COMPLEXITY GAP (log₁₀ OPERATIONS)</span>
+        <div class="panel" style="flex:1; padding:16px 24px; display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span class="mono" style="font-size:13px; font-weight:600; color:#E6EDF3;">EXPONENTIAL COMPLEXITY GAP (log₁₀ OPERATIONS)</span>
             <span class="mono" style="font-size:13px;">
               <span style="color:#10B981;">■ Classical GNFS</span> &nbsp;&nbsp;
               <span style="color:#F85149;">■ Quantum Shor O((log N)³)</span>
             </span>
           </div>
           <div style="flex:1;">
-            <svg id="scale-svg" viewBox="0 0 1800 540" width="100%" height="100%"></svg>
+            <svg id="scale-svg" viewBox="0 0 1800 500" width="100%" height="100%"></svg>
           </div>
         </div>
       </div>
 
       <!-- SCENE 5B OVERLAY: PQC PATCH & FLATLINE -->
-      <div id="scene5-pqc" style="position:absolute; inset:0; background:#0A0C0F; display:none; flex-direction:column; padding:28px 40px; gap:20px;">
-        <div id="pqc-shield-banner" class="panel" style="padding:20px 26px; border-color:#10B981; background:rgba(16,185,129,0.08); display:flex; align-items:center; justify-content:space-between;">
+      <div id="scene5-pqc" style="position:absolute; inset:0; background:#0A0C0F; display:none; flex-direction:column; padding:24px 36px; gap:18px;">
+        <div class="panel" style="padding:18px 24px; border-color:#10B981; background:rgba(16,185,129,0.08); display:flex; align-items:center; justify-content:space-between;">
           <div style="display:flex; align-items:center; gap:16px;">
-            <div style="width:44px; height:44px; border-radius:4px; background:#10B981; color:#0A0C0F; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700;">✓</div>
+            <div style="width:42px; height:42px; border-radius:4px; background:#10B981; color:#0A0C0F; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700;">✓</div>
             <div>
-              <div class="mono" style="font-size:20px; font-weight:700; color:#10B981;">PATCHED: PQC LATTICE (NIST FIPS 204 / ML-DSA)</div>
-              <div class="mono" style="font-size:14px; color:#E6EDF3; margin-top:4px;">Module-LWE over Z_8380417[x]/(x^64 + 1) — No Abelian Hidden Subgroup</div>
+              <div class="mono" style="font-size:19px; font-weight:700; color:#10B981;">PATCHED: PQC LATTICE (NIST FIPS 204 / ML-DSA)</div>
+              <div class="mono" style="font-size:13px; color:#E6EDF3; margin-top:3px;">Module-LWE over Z_8380417[x]/(x^64 + 1) — No Abelian Hidden Subgroup</div>
             </div>
           </div>
-          <div class="mono" style="font-size:14px; color:#10B981; border:1px solid #10B981; padding:6px 14px; border-radius:4px;">SHIELD LOCKED</div>
+          <div class="mono" style="font-size:13px; color:#10B981; border:1px solid #10B981; padding:6px 14px; border-radius:4px; font-weight:700;">EMERALD SHIELD LOCKED</div>
         </div>
 
-        <div style="flex:1; display:grid; grid-template-columns:1fr 560px; gap:20px;">
-          <div class="panel" style="padding:20px; display:flex; flex-direction:column;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
-              <span class="mono" style="font-size:15px; font-weight:600; color:#E6EDF3;">SHOR QFT SPECTRUM UNDER PQC LATTICE</span>
-              <span id="pqc-flatline-badge" class="mono" style="font-size:14px; font-weight:700; color:#10B981;">NO PERIOD FOUND — ATTACK BLOCKED</span>
+        <div style="flex:1; display:grid; grid-template-columns:1fr 560px; gap:18px;">
+          <div class="panel" style="padding:18px; display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+              <span class="mono" style="font-size:14px; font-weight:600; color:#E6EDF3;">SHOR QFT SPECTRUM UNDER PQC LATTICE</span>
+              <span class="mono" style="font-size:13px; font-weight:700; color:#10B981;">NO PERIOD FOUND — ATTACK BLOCKED</span>
             </div>
-            <div style="flex:1; background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:16px; position:relative;">
-              <svg id="pqc-hist-svg" viewBox="0 0 1160 520" width="100%" height="100%"></svg>
-              <div id="pqc-blocked-stamp" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#111419; border:2px solid #10B981; border-radius:4px; padding:18px 34px; text-align:center;">
-                <div class="mono" style="font-size:26px; font-weight:700; color:#10B981;">NO PERIOD FOUND — ATTACK BLOCKED</div>
-                <div class="mono" style="font-size:14px; color:#8B949E; margin-top:6px;">QFT Interference Fails · ML-DSA Signature Unforgeable</div>
+            <div style="flex:1; background:#0A0C0F; border:1px solid #22262E; border-radius:4px; padding:14px; position:relative;">
+              <svg id="pqc-hist-svg" viewBox="0 0 1160 490" width="100%" height="100%"></svg>
+              <div id="pqc-blocked-stamp" style="position:absolute; top:48%; left:50%; transform:translate(-50%,-50%); background:#111419; border:2px solid #10B981; border-radius:4px; padding:18px 34px; text-align:center;">
+                <div class="mono" style="font-size:25px; font-weight:700; color:#10B981;">NO PERIOD FOUND — ATTACK BLOCKED</div>
+                <div class="mono" style="font-size:13px; color:#8B949E; margin-top:6px;">QFT Interference Fails · ML-DSA Signature Unforgeable</div>
               </div>
             </div>
           </div>
-          <div class="panel" style="padding:20px; display:flex; flex-direction:column; gap:12px;">
+          <div class="panel" style="padding:18px; display:flex; flex-direction:column; gap:12px;">
             <div class="mono" style="font-size:14px; font-weight:600; color:#10B981;">PQC VERIFICATION TRACE</div>
-            <div class="elevated mono" style="padding:14px; font-size:13px; line-height:1.7; color:#E6EDF3;">
+            <div class="elevated mono" style="padding:14px; font-size:13px; line-height:1.75; color:#E6EDF3;">
               <div style="color:#10B981;">[TARGET] alg = ML-DSA-LATTICE (FIPS 204)</div>
               <div>[RING]   Z_8380417[x] / (x^64 + 1)</div>
               <div>[MATRIX] A (2x2) expanded from 256-bit rho</div>
               <div style="color:#F85149;">[SHOR]   Multiplicative period r = NULL</div>
               <div style="color:#10B981;">[CHECK]  H(mu || HighBits(Az - ct)) != c</div>
-              <div style="color:#10B981; font-weight:700; margin-top:6px;">STATUS: FORGED ADMIN TOKEN REJECTED (403)</div>
+              <div style="color:#10B981; font-weight:700; margin-top:8px;">STATUS: FORGED ADMIN TOKEN REJECTED (403)</div>
             </div>
           </div>
         </div>
@@ -506,7 +520,7 @@
     </div>
   </div>
 
-  <!-- CAPTION BAR -->
+  <!-- DEDICATED CAPTION BAR -->
   <div id="caption-wrap">
     <div id="caption-box"></div>
   </div>
@@ -544,6 +558,29 @@ const REAL_QFT = [
   { dec: 243, p: 0.0547, peak: true, label: "243" },
 ];
 
+const NOISE_BINS = [
+  { dec: 0, ideal: 0.0449, noisy: 0.0312 },
+  { dec: 13, ideal: 0.0557, noisy: 0.0273 },
+  { dec: 26, ideal: 0.0312, noisy: 0.0117 },
+  { dec: 38, ideal: 0.0273, noisy: 0.0078 },
+  { dec: 51, ideal: 0.0430, noisy: 0.0156 },
+  { dec: 64, ideal: 0.0596, noisy: 0.0234 },
+  { dec: 77, ideal: 0.0391, noisy: 0.0312 },
+  { dec: 90, ideal: 0.0215, noisy: 0.0312 },
+  { dec: 102, ideal: 0.0225, noisy: 0.0195 },
+  { dec: 115, ideal: 0.0420, noisy: 0.0117 },
+  { dec: 128, ideal: 0.0537, noisy: 0.0156 },
+  { dec: 141, ideal: 0.0537, noisy: 0.0352 },
+  { dec: 154, ideal: 0.0195, noisy: 0.0000 },
+  { dec: 166, ideal: 0.0312, noisy: 0.0352 },
+  { dec: 179, ideal: 0.0400, noisy: 0.0195 },
+  { dec: 192, ideal: 0.0527, noisy: 0.0078 },
+  { dec: 205, ideal: 0.0430, noisy: 0.0312 },
+  { dec: 218, ideal: 0.0322, noisy: 0.0039 },
+  { dec: 230, ideal: 0.0215, noisy: 0.0195 },
+  { dec: 243, ideal: 0.0586, noisy: 0.0273 },
+];
+
 const GNFS_CURVE = [
   { bits: 6, gnfs: 1.85, shor: 2.33 },
   { bits: 32, gnfs: 4.99, shor: 4.52 },
@@ -558,7 +595,7 @@ const USER_JWT_PAY = "eyJ1c2VyIjoiYWxpY2UubWVyY2VyIiwicm9sZSI6IlVTRVIiLCJiYWxhbm
 const USER_JWT_SIG = "Mw4AFSEwDSc";
 const FORGED_JWT = "eyJhbGciOiJUT1ktUlNBLVNIQTI1NiIsInR5cCI6IkpXVCIsImsiOjV9.eyJ1c2VyIjoiYWxpY2UubWVyY2VyIiwicm9sZSI6IkFETUlOIiwiY2xlYXJhbmNlIjoiUk9PVCIsImlhdCI6MTc5NjIxMDM0N30.GxIkERIKCCE";
 
-const CLICK_TIMES = [6.65, 10.10, 12.35, 18.85, 35.30, 49.55, 51.50];
+const CLICK_TIMES = [13.50, 18.00, 22.50, 37.50, 74.50, 81.80, 103.00, 105.60];
 
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function lerp(a, b, u) { return a + (b - a) * u; }
@@ -566,29 +603,32 @@ function ease(u) { u = clamp(u, 0, 1); return u < 0.5 ? 2*u*u : 1 - Math.pow(-2*
 
 function interpCursor(t) {
   const pts = [
-    [0.0,  1120, 720, false],
-    [5.2,  1120, 720, true],
-    [6.5,  1180, 682, true],
-    [7.8,  1180, 682, true],
-    [8.0,  960,  540, false],
-    [8.8,  720,  340, true],
-    [10.0, 520,  228, true], // Sign In button (scaled view)
-    [11.0, 520,  228, true],
-    [12.2, 320,  615, true], // Admin Transfer button
-    [13.4, 320,  615, true],
-    [15.0, 960,  520, false],
-    [17.8, 960,  490, true],
-    [18.8, 960,  495, true], // Run Shor's Quantum Attack
-    [19.7, 960,  495, false],
-    [32.2, 960,  600, true],
-    [35.2, 960,  812, true], // Inject Forged Admin JWT
-    [36.5, 960,  812, false],
-    [48.2, 1600, 110, true],
-    [49.5, 1745, 28,  true], // PQC Toggle in TopBar
-    [50.4, 1745, 28,  true],
-    [51.4, 1320, 290, true], // Re-run Shor
-    [52.5, 1320, 290, false],
-    [54.0, 960,  540, false],
+    [0.0,   1120, 720, false],
+    [11.2,  1120, 720, true],
+    [13.4,  1195, 682, true], // Launch Workbench ->
+    [14.8,  1195, 682, true],
+    [15.0,  960,  540, false],
+    [16.4,  620,  260, true],
+    [17.9,  545,  228, true], // Sign In as Standard User
+    [19.5,  545,  228, true],
+    [22.4,  340,  615, true], // Admin Transfer (403)
+    [24.0,  340,  615, true],
+    [26.5,  960,  500, false],
+    [36.0,  960,  470, true],
+    [37.4,  960,  482, true], // Run Shor's Quantum Attack
+    [38.8,  960,  482, false],
+    [66.2,  960,  600, true],
+    [74.4,  960,  785, true], // Inject Forged Admin JWT
+    [76.0,  960,  785, false],
+    [79.5,  360,  600, true],
+    [81.7,  340,  615, true], // Execute Admin Transfer (200 OK)
+    [83.2,  340,  615, false],
+    [101.2, 1620, 140, true],
+    [102.9, 1755, 25,  true], // Toggle PQC Lattice Patch
+    [104.2, 1755, 25,  true],
+    [105.5, 1300, 280, true], // Re-run Shor
+    [107.0, 1300, 280, false],
+    [110.0, 960,  540, false],
   ];
   for (let i = 0; i < pts.length - 1; i++) {
     const [t0, x0, y0, v0] = pts[i];
@@ -603,52 +643,47 @@ function interpCursor(t) {
 
 function drawCircuitSvg(stageProgress) {
   const svg = document.getElementById('circuit-svg');
-  // 8 counting lines (c0..c7) + 2 compact target bus lines (t0..t5)
   const wires = 9;
-  const yStart = 28;
-  const yStep = 36;
+  const yStart = 26;
+  const yStep = 34;
   let out = '';
 
   const labelNames = ['c[0]','c[1]','c[2]','c[3]','c[4]','c[5]','c[6]','c[7]','t[0..5]'];
   for (let i = 0; i < wires; i++) {
     const y = yStart + i * yStep;
     const isTarget = i === 8;
-    out += `<text x="12" y="${y+5}" fill="#8B949E" font-family="IBM Plex Mono" font-size="13">${labelNames[i]}</text>`;
+    out += `<text x="10" y="${y+5}" fill="#8B949E" font-family="IBM Plex Mono" font-size="13">${labelNames[i]}</text>`;
     out += `<line x1="78" y1="${y}" x2="1155" y2="${y}" stroke="${isTarget ? '#10B981' : '#30363D'}" stroke-width="${isTarget ? 2.5 : 1.5}"/>`;
   }
 
-  // Stage thresholds: 0..0.25 H-gates, 0.25..0.68 ModExp U^(2^j), 0.68..0.92 IQFT, 0.92..1.0 Measure
   const hActive = stageProgress > 0.04;
-  // X gate on target[0]
   out += `<rect x="108" y="${yStart + 8*yStep - 13}" width="26" height="26" rx="3" fill="${hActive ? '#10B981' : '#161B22'}" stroke="#10B981" stroke-width="1.5"/>`;
   out += `<text x="121" y="${yStart + 8*yStep + 5}" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="13" font-weight="700">X</text>`;
 
   for (let i = 0; i < 8; i++) {
     const y = yStart + i * yStep;
-    const lit = stageProgress >= 0.05 + i * 0.02;
+    const lit = stageProgress >= 0.05 + i * 0.025;
     out += `<rect x="108" y="${y - 13}" width="26" height="26" rx="3" fill="${lit ? '#2F81F7' : '#161B22'}" stroke="#2F81F7" stroke-width="1.5"/>`;
     out += `<text x="121" y="${y + 5}" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="13" font-weight="700">H</text>`;
   }
 
-  // 8 Controlled Modular Multiplication Unitaries
   for (let j = 0; j < 8; j++) {
     const x = 185 + j * 80;
     const cy = yStart + j * yStep;
     const ty = yStart + 8 * yStep;
-    const lit = stageProgress >= 0.25 + j * 0.052;
-    const activeNow = Math.abs(stageProgress - (0.25 + j * 0.052)) < 0.055;
+    const lit = stageProgress >= 0.28 + j * 0.048;
+    const activeNow = Math.abs(stageProgress - (0.28 + j * 0.048)) < 0.05;
     const col = lit ? '#2F81F7' : '#30363D';
     out += `<line x1="${x}" y1="${cy}" x2="${x}" y2="${ty}" stroke="${col}" stroke-width="${activeNow ? 2.5 : 1.5}"/>`;
     out += `<circle cx="${x}" cy="${cy}" r="5.5" fill="${col}"/>`;
-    out += `<rect x="${x-28}" y="${ty-16}" width="56" height="32" rx="3" fill="${lit ? '#1C3558' : '#161B22'}" stroke="${lit ? '#2F81F7' : '#30363D'}" stroke-width="1.5"/>`;
+    out += `<rect x="${x-28}" y="${ty-15}" width="56" height="30" rx="3" fill="${lit ? '#1C3558' : '#161B22'}" stroke="${lit ? '#2F81F7' : '#30363D'}" stroke-width="1.5"/>`;
     out += `<text x="${x}" y="${ty+4}" text-anchor="middle" fill="#E6EDF3" font-family="IBM Plex Mono" font-size="11" font-weight="600">2^${1<<j > 99 ? 'j' : (1<<j)}</text>`;
   }
 
-  // Inverse QFT Block
   const iqftLit = stageProgress >= 0.68;
-  const iqftProg = clamp((stageProgress - 0.68) / 0.24, 0, 1);
-  out += `<rect x="835" y="12" width="210" height="${8*yStep + 4}" rx="4" fill="${iqftLit ? 'rgba(47,129,247,0.12)' : '#111419'}" stroke="${iqftLit ? '#2F81F7' : '#30363D'}" stroke-width="1.5"/>`;
-  out += `<text x="940" y="34" text-anchor="middle" fill="${iqftLit ? '#2F81F7' : '#8B949E'}" font-family="IBM Plex Mono" font-size="13" font-weight="700">INVERSE QFT</text>`;
+  const iqftProg = clamp((stageProgress - 0.68) / 0.22, 0, 1);
+  out += `<rect x="835" y="10" width="210" height="${8*yStep + 4}" rx="4" fill="${iqftLit ? 'rgba(47,129,247,0.12)' : '#111419'}" stroke="${iqftLit ? '#2F81F7' : '#30363D'}" stroke-width="1.5"/>`;
+  out += `<text x="940" y="31" text-anchor="middle" fill="${iqftLit ? '#2F81F7' : '#8B949E'}" font-family="IBM Plex Mono" font-size="13" font-weight="700">INVERSE QFT</text>`;
   for (let i = 0; i < 8; i++) {
     const y = yStart + i * yStep;
     const gx = 860 + i * 21;
@@ -657,11 +692,10 @@ function drawCircuitSvg(stageProgress) {
     out += `<text x="${gx+9}" y="${y+4}" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="10">H</text>`;
   }
 
-  // Measurement gates
-  const mLit = stageProgress >= 0.92;
+  const mLit = stageProgress >= 0.90;
   for (let i = 0; i < 8; i++) {
     const y = yStart + i * yStep;
-    out += `<rect x="1080" y="${y-12}" width="26" height="24" rx="3" fill="${mLit ? '#F85149' : '#161B22'}" stroke="${mLit ? '#F85149' : '#30363D'}" stroke-width="1.5"/>`;
+    out += `<rect x="1080" y="${y-11}" width="26" height="22" rx="3" fill="${mLit ? '#F85149' : '#161B22'}" stroke="${mLit ? '#F85149' : '#30363D'}" stroke-width="1.5"/>`;
     out += `<text x="1093" y="${y+4}" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="12" font-weight="700">M</text>`;
   }
 
@@ -670,9 +704,8 @@ function drawCircuitSvg(stageProgress) {
 
 function drawHistSvg(riseProgress) {
   const svg = document.getElementById('hist-svg');
-  const W = 1140, H = 370, x0 = 56, y0 = 20;
+  const W = 1140, H = 340, x0 = 56, y0 = 18;
   let out = '';
-  // Gridlines
   for (let g = 0; g <= 4; g++) {
     const gy = y0 + (H * g) / 4;
     const val = ((4 - g) * 0.02).toFixed(2);
@@ -697,9 +730,35 @@ function drawHistSvg(riseProgress) {
   svg.innerHTML = out;
 }
 
+function drawNoiseCompareSvg(prog) {
+  const svg = document.getElementById('noise-compare-svg');
+  const W = 1750, H = 590, x0 = 64, y0 = 24;
+  let out = '';
+  for (let g = 0; g <= 4; g++) {
+    const gy = y0 + (H * g) / 4;
+    const val = ((4 - g) * 0.015).toFixed(3);
+    out += `<line x1="${x0}" y1="${gy}" x2="${W}" y2="${gy}" stroke="#22262E" stroke-dasharray="4 4"/>`;
+    out += `<text x="${x0 - 10}" y="${gy + 4}" text-anchor="end" fill="#8B949E" font-family="IBM Plex Mono" font-size="12">${val}</text>`;
+  }
+  out += `<line x1="${x0}" y1="${y0 + H}" x2="${W}" y2="${y0 + H}" stroke="#30363D"/>`;
+
+  const slot = (W - x0 - 20) / NOISE_BINS.length;
+  const bw = slot * 0.36;
+  NOISE_BINS.forEach((d, i) => {
+    const x = x0 + 14 + i * slot;
+    const hI = (d.ideal / 0.06) * H * prog;
+    const hN = (d.noisy / 0.06) * H * prog;
+    out += `<rect x="${x}" y="${y0 + H - hI}" width="${bw}" height="${hI}" rx="2" fill="#10B981"/>`;
+    out += `<rect x="${x + bw + 3}" y="${y0 + H - hN}" width="${bw}" height="${hN}" rx="2" fill="#D29922"/>`;
+    out += `<text x="${x + bw}" y="${y0 + H + 20}" text-anchor="middle" fill="#8B949E" font-family="IBM Plex Mono" font-size="12">${d.dec}</text>`;
+  });
+  out += `<text x="${(x0+W)/2}" y="${y0 + H + 48}" text-anchor="middle" fill="#8B949E" font-family="IBM Plex Mono" font-size="13">2% Depolarizing Noise Flattens QFT Interference Peaks While Ideal Simulator Remains Sharp (N=55, a=2)</text>`;
+  svg.innerHTML = out;
+}
+
 function drawPqcFlatlineSvg() {
   const svg = document.getElementById('pqc-hist-svg');
-  const W = 1120, H = 430, x0 = 56, y0 = 20;
+  const W = 1120, H = 400, x0 = 56, y0 = 20;
   let out = '';
   for (let g = 0; g <= 4; g++) {
     const gy = y0 + (H * g) / 4;
@@ -716,7 +775,7 @@ function drawPqcFlatlineSvg() {
 
 function drawScaleSvg(currentBits) {
   const svg = document.getElementById('scale-svg');
-  const x0 = 70, y0 = 24, W = 1690, H = 450;
+  const x0 = 70, y0 = 20, W = 1690, H = 415;
   let out = '';
   for (let g = 0; g <= 4; g++) {
     const gy = y0 + (H * g) / 4;
@@ -743,11 +802,12 @@ function drawScaleSvg(currentBits) {
 }
 
 function setCaption(text) {
+  const wrap = document.getElementById('caption-wrap');
   const box = document.getElementById('caption-box');
   if (!text) {
-    box.style.display = 'none';
+    wrap.style.display = 'none';
   } else {
-    box.style.display = 'block';
+    wrap.style.display = 'flex';
     box.textContent = text;
   }
 }
@@ -757,33 +817,33 @@ window.setTimelineTime = function(t) {
   const wb = document.getElementById('scene-workbench');
   const s6 = document.getElementById('scene-outro');
   const s3Split = document.getElementById('scene3-split');
+  const s5Noise = document.getElementById('scene5-noise');
   const s5Scale = document.getElementById('scene5-scale');
   const s5Pqc = document.getElementById('scene5-pqc');
   const wbCam = document.getElementById('wb-camera');
 
-  // Reset displays
   s1.style.display = 'none';
   wb.style.display = 'none';
   s6.style.display = 'none';
   s3Split.style.display = 'none';
+  s5Noise.style.display = 'none';
   s5Scale.style.display = 'none';
   s5Pqc.style.display = 'none';
 
-  // Fade to black only at end of Scene 6
   const fade = document.getElementById('fade-black');
-  fade.style.opacity = t >= 59.0 ? clamp((t - 59.0) / 1.0, 0, 1) : 0;
+  fade.style.opacity = t >= 118.2 ? clamp((t - 118.2) / 1.8, 0, 1) : 0;
 
-  // SCENE 1 (0 - 8s)
-  if (t < 8.0) {
+  // SCENE 1 (0 - 15s)
+  if (t < 15.0) {
     s1.style.display = 'flex';
-    const scale = 1.0 + 0.055 * (t / 8.0);
+    const scale = 1.0 + 0.05 * (t / 15.0);
     document.getElementById('welcome-cam').style.transform = `scale(${scale.toFixed(4)})`;
     const btn = document.getElementById('btn-launch');
-    btn.style.background = (t >= 6.60 && t <= 6.85) ? '#1F6FEB' : '#2F81F7';
+    btn.style.background = (t >= 13.45 && t <= 13.75) ? '#1F6FEB' : '#2F81F7';
     setCaption('Classical RSA protects the internet—until a quantum computer finds its period.');
   }
-  // SCENES 2 - 5 (8 - 54s)
-  else if (t < 54.0) {
+  // SCENES 2 - 5 (15 - 110s)
+  else if (t < 110.0) {
     wb.style.display = 'flex';
 
     // Topbar tab styling
@@ -793,9 +853,9 @@ window.setTimelineTime = function(t) {
     [tabHijack, tabCircuit, tabScale].forEach(el => {
       el.style.background = 'transparent'; el.style.color = '#8B949E'; el.style.border = '1px solid transparent';
     });
-    if (t >= 19.6 && t < 32.0) {
+    if ((t >= 38.5 && t < 66.0) || (t >= 88.0 && t < 94.0)) {
       tabCircuit.style.background = '#161B22'; tabCircuit.style.color = '#E6EDF3'; tabCircuit.style.border = '1px solid #22262E';
-    } else if (t >= 44.0 && t < 48.0) {
+    } else if (t >= 94.0 && t < 101.0) {
       tabScale.style.background = '#161B22'; tabScale.style.color = '#E6EDF3'; tabScale.style.border = '1px solid #22262E';
     } else {
       tabHijack.style.background = '#161B22'; tabHijack.style.color = '#E6EDF3'; tabHijack.style.border = '1px solid #22262E';
@@ -806,50 +866,64 @@ window.setTimelineTime = function(t) {
     const pqcText = document.getElementById('pqc-toggle-text');
     const pqcIcon = document.getElementById('pqc-shield-icon');
     const p1Alg = document.getElementById('p1-alg-badge');
-    if (t >= 49.55) {
+    const pipeRight = document.getElementById('pipeline-right');
+    if (t >= 103.0) {
       pqcToggle.style.background = 'rgba(16,185,129,0.16)';
-      pqcToggle.style.borderColor = '#10B981';
+      pqcToggle.style.border = '1px solid #10B981';
       pqcToggle.style.color = '#10B981';
       pqcText.textContent = 'PATCHED: PQC LATTICE (NIST FIPS 204)';
       pqcIcon.textContent = '🛡';
       p1Alg.textContent = 'PQC_LATTICE';
-      p1Alg.style.borderColor = '#10B981';
+      p1Alg.style.border = '1px solid #10B981';
       p1Alg.style.color = '#10B981';
+      pipeRight.textContent = 'ML-DSA Z_8380417[x]/(x^64+1)';
     } else {
       pqcToggle.style.background = 'rgba(248,81,73,0.14)';
-      pqcToggle.style.borderColor = '#F85149';
+      pqcToggle.style.border = '1px solid #F85149';
       pqcToggle.style.color = '#F85149';
       pqcText.textContent = 'VULNERABLE: TOY-RSA';
       pqcIcon.textContent = '▲';
       p1Alg.textContent = 'TOY_RSA';
-      p1Alg.style.borderColor = '#D29922';
+      p1Alg.style.border = '1px solid #D29922';
       p1Alg.style.color = '#D29922';
+      pipeRight.textContent = 'TOY-RSA N=55 (k=5-bit blocks)';
     }
 
-    // Camera zoom/pan across 3 panes
+    // Pipeline strip
+    const pSteps = [
+      { label: '1. VICTIM LOGIN', done: t >= 18.0 },
+      { label: '2. WIRETAP CAPTURE', done: t >= 26.5 },
+      { label: t >= 103.0 ? '3. SHOR BLOCKED (PQC)' : '3. SHOR KEY RECOVERY', done: t >= 63.0, blocked: t >= 105.6 },
+      { label: '4. ADMIN JWT FORGED', done: t >= 70.0 },
+      { label: '5. VAULT HIJACKED (200 OK)', done: t >= 81.8 },
+    ];
+    document.getElementById('pipeline-steps').innerHTML = pSteps.map((s, idx) => {
+      const col = s.blocked ? '#10B981' : s.done ? (idx >= 2 ? '#F85149' : '#2F81F7') : '#6E7681';
+      return `${idx > 0 ? '<span style="color:#30363D">→</span>' : ''}<span style="color:${col}; font-weight:${s.done || s.blocked ? 700 : 400}">${s.label}</span>`;
+    }).join('');
+
+    // Gentle Camera Zoom/Pan (max 1.22 so Pane 3 never clips awkwardly)
     let camScale = 1.0, camX = 0, camY = 0;
-    if (t >= 8.0 && t < 13.6) {
-      const u = ease(clamp((t - 8.2) / 1.2, 0, 1));
-      camScale = lerp(1.0, 1.38, u);
-      camX = lerp(0, 0, u);
-      camY = lerp(0, -35, u);
-    } else if (t >= 13.6 && t < 18.0) {
-      const u = ease(clamp((t - 13.6) / 1.3, 0, 1));
-      camScale = lerp(1.38, 1.38, u);
-      camX = lerp(0, -640, u);
-      camY = lerp(-35, -30, u);
-    } else if (t >= 18.0 && t < 19.6) {
-      camScale = 1.32; camX = -610; camY = -40;
-    } else if (t >= 32.0 && t < 36.6) {
-      const u = ease(clamp((t - 32.0) / 0.8, 0, 1));
-      camScale = lerp(1.15, 1.38, u);
-      camX = lerp(-420, -640, u);
-      camY = lerp(-80, -180, u);
-    } else if (t >= 36.6 && t < 44.0) {
-      const u = ease(clamp((t - 36.6) / 1.2, 0, 1));
-      camScale = lerp(1.38, 1.35, u);
-      camX = lerp(-640, 0, u);
-      camY = lerp(-180, -45, u);
+    if (t >= 15.0 && t < 26.0) {
+      const u = ease(clamp((t - 15.2) / 1.5, 0, 1));
+      camScale = lerp(1.0, 1.22, u);
+      camX = 0;
+      camY = lerp(0, -18, u);
+    } else if (t >= 26.0 && t < 38.5) {
+      const u = ease(clamp((t - 26.0) / 1.8, 0, 1));
+      camScale = lerp(1.22, 1.22, u);
+      camX = lerp(0, -340, u);
+      camY = -18;
+    } else if (t >= 66.0 && t < 76.0) {
+      const u = ease(clamp((t - 66.0) / 1.2, 0, 1));
+      camScale = lerp(1.12, 1.22, u);
+      camX = lerp(-240, -340, u);
+      camY = lerp(-20, -60, u);
+    } else if (t >= 76.0 && t < 88.0) {
+      const u = ease(clamp((t - 76.0) / 1.4, 0, 1));
+      camScale = lerp(1.22, 1.22, u);
+      camX = lerp(-340, 0, u);
+      camY = lerp(-60, -18, u);
     }
     wbCam.style.transform = `scale(${camScale.toFixed(4)}) translate(${camX.toFixed(1)}px, ${camY.toFixed(1)}px)`;
 
@@ -862,18 +936,18 @@ window.setTimelineTime = function(t) {
     const txTitle = document.getElementById('transfer-status-title');
     const txSub = document.getElementById('transfer-status-sub');
 
-    if (t < 10.10) {
+    if (t < 18.0) {
       roleBadge.textContent = 'UNAUTHENTICATED';
-      roleBadge.style.background = '#161B22'; roleBadge.style.borderColor = '#22262E'; roleBadge.style.color = '#6E7681';
+      roleBadge.style.background = '#161B22'; roleBadge.style.border = '1px solid #22262E'; roleBadge.style.color = '#6E7681';
       p1User.textContent = '—'; p1Bal.textContent = '—';
       p1Pin.textContent = 'Awaiting login...';
       txBox.style.display = 'none';
-    } else if (t < 38.2) {
+    } else if (t < 77.5) {
       roleBadge.textContent = 'ROLE: USER | BALANCE: ₹500';
-      roleBadge.style.background = 'rgba(47,129,247,0.16)'; roleBadge.style.borderColor = '#2F81F7'; roleBadge.style.color = '#2F81F7';
+      roleBadge.style.background = 'rgba(47,129,247,0.16)'; roleBadge.style.border = '1px solid #2F81F7'; roleBadge.style.color = '#2F81F7';
       p1User.textContent = 'alice.mercer'; p1Bal.textContent = '₹500';
       p1Pin.textContent = 'c_blocks = [39, 12, 44, 19, 8, 51, 27]';
-      if (t >= 12.35 && t < 32.0) {
+      if (t >= 22.5 && t < 66.0) {
         txBox.style.display = 'block';
         txBox.style.background = 'rgba(248,81,73,0.12)';
         txBox.style.border = '1px solid #F85149';
@@ -885,39 +959,43 @@ window.setTimelineTime = function(t) {
         txBox.style.display = 'none';
       }
     } else {
-      // Hijacked!
       roleBadge.textContent = 'ROLE: ADMIN [HIJACKED]';
-      roleBadge.style.background = 'rgba(248,81,73,0.22)'; roleBadge.style.borderColor = '#F85149'; roleBadge.style.color = '#F85149';
+      roleBadge.style.background = 'rgba(248,81,73,0.22)'; roleBadge.style.border = '1px solid #F85149'; roleBadge.style.color = '#F85149';
       p1User.textContent = 'alice.mercer'; p1Bal.textContent = '₹500';
-      p1Pin.textContent = 'DECRYPTED BY SHOR: PIN = 8426';
-      if (t >= 39.4) {
+      p1Pin.innerHTML = `<span style="color:#F85149; font-weight:700;">BREACHED BY SHOR (d=23): PIN = 8426</span>`;
+      if (t >= 81.8) {
         txBox.style.display = 'block';
         txBox.style.background = 'rgba(248,81,73,0.14)';
         txBox.style.border = '1px solid #F85149';
         txTitle.style.color = '#10B981';
         txTitle.textContent = '200 OK — SIGNATURE VALID';
         txSub.style.color = '#E6EDF3';
-        txSub.textContent = 'AUDIT: ₹10,00,000 transferred to OFFSHORE-VAULT-09. All 8 RSA-55 blocks pow(s_i, 7, 55) == h_i.';
+        txSub.textContent = 'AUDIT: ₹10,00,000 → OFFSHORE-VAULT-09. Verified h_blocks = [3,17,31,8,17,10,2,22] == pow(s_i, 7, 55).';
+      } else {
+        txBox.style.display = 'none';
       }
     }
 
-    // Pane 2 JWT wiretap scroll
+    // Pane 2 JWT wiretap
     const jwtBox = document.getElementById('p2-jwt-box');
-    if (t >= 13.8) {
+    const decBox = document.getElementById('p2-decoded-box');
+    if (t >= 26.8) {
       const fullJwt = `${USER_JWT_HDR}.${USER_JWT_PAY}.${USER_JWT_SIG}`;
-      const chars = Math.floor(clamp((t - 13.8) / 1.4, 0, 1) * fullJwt.length);
+      const chars = Math.floor(clamp((t - 26.8) / 2.2, 0, 1) * fullJwt.length);
       const shown = fullJwt.slice(0, chars);
       const p1 = shown.slice(0, USER_JWT_HDR.length);
       const p2 = shown.slice(USER_JWT_HDR.length + 1, USER_JWT_HDR.length + 1 + USER_JWT_PAY.length);
       const p3 = shown.slice(USER_JWT_HDR.length + 1 + USER_JWT_PAY.length + 1);
       jwtBox.innerHTML = `<span style="color:#2F81F7">${p1}</span>${p2 ? '<span style="color:#6E7681">.</span>' : ''}<span style="color:#D29922">${p2}</span>${p3 ? '<span style="color:#6E7681">.</span>' : ''}<span style="color:#10B981">${p3}</span>`;
+      decBox.style.display = chars > 80 ? 'block' : 'none';
     } else {
-      jwtBox.textContent = 'Listening on network interface eth0...';
+      jwtBox.textContent = 'Listening on wiretap interface eth0...';
+      decBox.style.display = 'none';
     }
 
     // Pane 2 Recovery box
     const recBox = document.getElementById('p2-recovery-box');
-    if (t >= 31.5) {
+    if (t >= 65.5) {
       recBox.style.opacity = '1';
       document.getElementById('rec-r').textContent = '20';
       document.getElementById('rec-pq').textContent = '5 × 11';
@@ -926,49 +1004,54 @@ window.setTimelineTime = function(t) {
       document.getElementById('forged-jwt-text').textContent = FORGED_JWT;
     } else {
       recBox.style.opacity = '0.35';
+      document.getElementById('rec-r').textContent = '—';
+      document.getElementById('rec-pq').textContent = '—';
+      document.getElementById('rec-d').textContent = '—';
+      document.getElementById('rec-pin').textContent = '—';
+      document.getElementById('forged-jwt-text').textContent = 'Awaiting Shor factor recovery...';
     }
 
     // Pane 3 terminal lines
     const termLines = [
-      [10.2, '#8B949E', '[VICTIM] Issued Toy-RSA JWT (role=USER, balance=₹500)'],
-      [12.4, '#D29922', '[VICTIM] 403 Forbidden on Admin Transfer (role=USER)'],
-      [14.2, '#2F81F7', '[WIRETAP] Captured pubkey (e=7, N=55) + signed JWT'],
-      [19.0, '#2F81F7', '[QISKIT] Building Shor QPE circuit (8c + 6t = 14 qubits)'],
-      [25.5, '#10B981', '[QFT] Peak phase 0.3008 -> 3/10 -> candidate r = 20'],
-      [28.5, '#10B981', '[MATH] gcd(2^10 - 1, 55)=11, gcd(2^10 + 1, 55)=5'],
-      [30.5, '#F85149', '[KEY] phi(55)=40 -> d = 7^-1 mod 40 = 23 RECOVERED'],
-      [33.8, '#F85149', '[FORGE] Signed {"role":"ADMIN"} blocks [27,18,36,17,18,10,8,33]'],
-      [39.5, '#F85149', '[HIJACK] Server verified forged JWT -> 200 OK SIGNATURE VALID'],
+      [18.2, '#2F81F7', '[VICTIM] Issued Toy-RSA JWT (role=USER, balance=₹500)'],
+      [22.6, '#D29922', '[VICTIM] 403 Forbidden on Admin Transfer (role=USER)'],
+      [27.2, '#2F81F7', '[WIRETAP] Captured pubkey (e=7, N=55) + signed JWT'],
+      [37.6, '#2F81F7', '[QISKIT] Building Shor QPE circuit (8c + 6t = 14 qubits)'],
+      [57.5, '#10B981', '[QFT] Peak phase 0.3008 -> 3/10 -> period r = 20'],
+      [60.5, '#10B981', '[MATH] gcd(2^10 - 1, 55)=11, gcd(2^10 + 1, 55)=5'],
+      [63.0, '#F85149', '[KEY] phi(55)=40 -> d = 7^-1 mod 40 = 23 RECOVERED'],
+      [68.5, '#F85149', '[FORGE] Signed ADMIN blocks s=[27,18,36,17,18,10,8,33]'],
+      [81.9, '#F85149', '[HIJACK] Server verified forged JWT -> 200 OK VALID'],
     ];
     document.getElementById('terminal-lines').innerHTML = termLines
       .filter(([ts]) => t >= ts)
       .map(([, col, txt]) => `<div style="color:${col}; border-bottom:1px solid #22262E; padding-bottom:6px;">${txt}</div>`)
       .join('');
 
-    // SCENE 3 SPLIT (19.6 - 32.0s)
-    if (t >= 19.6 && t < 32.0) {
+    // SCENE 3 SPLIT (38.5 - 66.0s)
+    if (t >= 38.5 && t < 66.0) {
       s3Split.style.display = 'grid';
-      const u = clamp((t - 19.6) / 10.5, 0, 1);
+      const u = clamp((t - 38.8) / 21.5, 0, 1);
       drawCircuitSvg(u);
       const stageTxt = u < 0.25 ? 'HADAMARD SUPERPOSITION'
         : u < 0.68 ? 'CONTROLLED MODULAR EXP (×2^j mod 55)'
-        : u < 0.92 ? 'INVERSE QFT INTERFERENCE'
+        : u < 0.90 ? 'INVERSE QFT INTERFERENCE'
         : 'MEASUREMENT COMPLETE (1024 SHOTS)';
       document.getElementById('s3-gate-stage').textContent = stageTxt;
-      const histRise = ease(clamp((t - 22.8) / 4.2, 0, 1));
+      const histRise = ease(clamp((t - 53.0) / 6.5, 0, 1));
       drawHistSvg(histRise);
 
       const s3Logs = [
-        [19.8, '#2F81F7', '> AerSimulator: 14 qubits (8 counting, 6 target), 1024 shots'],
-        [21.2, '#E6EDF3', '> Base a = 2 (gcd(2, 55) = 1); Target initialized to |1⟩'],
-        [22.6, '#2F81F7', '> Applied 8x controlled U^(2^j) permutations mod 55'],
-        [24.4, '#2F81F7', '> Inverse QFT collapsing amplitudes onto s / r harmonics'],
-        [26.0, '#10B981', '> QFT peak |01001101⟩ (77/256 = 0.3008) -> Fraction = 3/10'],
-        [27.2, '#10B981', '> Continued fractions -> period r = 20 (2^20 mod 55 = 1)'],
-        [28.6, '#10B981', '> 2^(r/2) mod 55 = 2^10 mod 55 = 34 (non-trivial != -1)'],
-        [29.8, '#10B981', '> p = gcd(34 - 1, 55) = 11 | q = gcd(34 + 1, 55) = 5'],
-        [30.9, '#F85149', '> phi(55) = 4 × 10 = 40 -> d = 7^-1 mod 40 = 23'],
-        [31.5, '#F85149', '> PRIVATE KEY d = 23 RECONSTRUCTED & PIN 8426 DECRYPTED'],
+        [39.0, '#2F81F7', '> AerSimulator: 14 qubits (8 counting, 6 target), 1024 shots'],
+        [41.5, '#E6EDF3', '> Base a = 2 (gcd(2, 55) = 1); Target initialized to |1⟩'],
+        [46.0, '#2F81F7', '> Applied 8x controlled U^(2^j) permutations mod 55'],
+        [52.5, '#2F81F7', '> Inverse QFT collapsing amplitudes onto s / r harmonics'],
+        [56.0, '#10B981', '> QFT peak |01001101⟩ (77/256 = 0.3008) -> Fraction = 3/10'],
+        [58.5, '#10B981', '> Continued fractions -> period r = 20 (2^20 mod 55 = 1)'],
+        [60.5, '#10B981', '> 2^(r/2) mod 55 = 2^10 mod 55 = 34 (non-trivial != -1)'],
+        [62.0, '#10B981', '> p = gcd(34 - 1, 55) = 11 | q = gcd(34 + 1, 55) = 5'],
+        [63.5, '#F85149', '> phi(55) = 4 × 10 = 40 -> d = 7^-1 mod 40 = 23'],
+        [64.5, '#F85149', '> PRIVATE KEY d = 23 RECONSTRUCTED & PIN 8426 DECRYPTED'],
       ];
       document.getElementById('s3-terminal').innerHTML = s3Logs
         .filter(([ts]) => t >= ts)
@@ -976,10 +1059,17 @@ window.setTimelineTime = function(t) {
         .join('');
     }
 
-    // SCENE 5A SCALABILITY LAB (44.0 - 48.0s)
-    if (t >= 44.0 && t < 48.0) {
+    // SCENE 5A-1 NOISE COMPARISON (88.0 - 94.0s)
+    if (t >= 88.0 && t < 94.0) {
+      s5Noise.style.display = 'flex';
+      const u = ease(clamp((t - 88.2) / 2.0, 0, 1));
+      drawNoiseCompareSvg(u);
+    }
+
+    // SCENE 5A-2 SCALABILITY LAB (94.0 - 101.0s)
+    if (t >= 94.0 && t < 101.0) {
       s5Scale.style.display = 'flex';
-      const u = ease(clamp((t - 44.3) / 3.0, 0, 1));
+      const u = ease(clamp((t - 94.4) / 4.8, 0, 1));
       const bits = Math.round(lerp(6, 2048, u));
       const pct = (bits / 2048) * 100;
       document.getElementById('scale-slider-fill').style.width = `${pct.toFixed(1)}%`;
@@ -1002,30 +1092,32 @@ window.setTimelineTime = function(t) {
       drawScaleSvg(bits);
     }
 
-    // SCENE 5B PQC PATCH & FLATLINE (50.8 - 54.0s)
-    if (t >= 50.8 && t < 54.0) {
+    // SCENE 5B PQC PATCH & FLATLINE (104.5 - 110.0s)
+    if (t >= 104.5 && t < 110.0) {
       s5Pqc.style.display = 'flex';
       drawPqcFlatlineSvg();
-      document.getElementById('pqc-blocked-stamp').style.opacity = t >= 51.6 ? '1' : '0';
+      document.getElementById('pqc-blocked-stamp').style.opacity = t >= 105.8 ? '1' : '0';
     }
 
     // Captions
-    if (t >= 8.0 && t < 18.0) {
-      setCaption('Harvest Now, Forge Later: only the public key and token are intercepted.');
-    } else if (t >= 18.0 && t < 32.0) {
-      setCaption("Shor's QPE locks onto period r = 20 → p = 5, q = 11 → private key d = 23.");
-    } else if (t >= 32.0 && t < 44.0) {
+    if (t >= 15.0 && t < 36.0) {
+      setCaption('Harvest Now, Forge Later: only the public key (e=7, N=55) and JWT are intercepted.');
+    } else if (t >= 36.0 && t < 66.0) {
+      setCaption("Shor's QPE locks onto period r = 20 → p = 5, q = 11 → private key d = 23 & PIN 8426.");
+    } else if (t >= 66.0 && t < 88.0) {
       setCaption('Forged ADMIN JWT passes mathematical verification: 200 OK — SIGNATURE VALID.');
-    } else if (t >= 44.0 && t < 48.0) {
+    } else if (t >= 88.0 && t < 94.0) {
+      setCaption('2% Depolarizing Noise flattens QFT interference peaks vs. Ideal Qiskit Aer.');
+    } else if (t >= 94.0 && t < 101.0) {
       setCaption('Classical GNFS scales sub-exponentially; Quantum Shor scales as O((log N)³).');
-    } else if (t >= 48.0 && t < 54.0) {
+    } else if (t >= 101.0 && t < 110.0) {
       setCaption('1-Click PQC Patch (NIST FIPS 204 ML-DSA): No Period Found — Attack Blocked.');
     }
   }
-  // SCENE 6: OUTRO (54 - 60s)
+  // SCENE 6: OUTRO (110 - 120s)
   else {
     s6.style.display = 'flex';
-    const scale = 1.04 - 0.04 * clamp((t - 54.0) / 5.0, 0, 1);
+    const scale = 1.04 - 0.04 * clamp((t - 110.0) / 7.5, 0, 1);
     document.getElementById('outro-content').style.transform = `scale(${scale.toFixed(4)})`;
     setCaption('');
   }
@@ -1044,13 +1136,13 @@ window.setTimelineTime = function(t) {
   let ringActive = false;
   for (const ct of CLICK_TIMES) {
     const dt = t - ct;
-    if (dt >= 0 && dt <= 0.38) {
-      const p = dt / 0.38;
+    if (dt >= 0 && dt <= 0.42) {
+      const p = dt / 0.42;
       ringEl.style.display = 'block';
       ringEl.style.left = `${c.x}px`;
       ringEl.style.top = `${c.y}px`;
-      ringEl.style.width = `${24 + 44 * p}px`;
-      ringEl.style.height = `${24 + 44 * p}px`;
+      ringEl.style.width = `${24 + 46 * p}px`;
+      ringEl.style.height = `${24 + 46 * p}px`;
       ringEl.style.opacity = `${1 - p}`;
       ringActive = true;
       break;

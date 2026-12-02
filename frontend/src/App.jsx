@@ -14,6 +14,7 @@ function nowTs() {
 export default function App() {
   const [showWelcome, setShowWelcome] = useState(true);
   const [workbenchMounted, setWorkbenchMounted] = useState(false);
+  const [backendStatus, setBackendStatus] = useState('checking');
   const [activeTab, setActiveTab] = useState('hijack');
   const [serverMode, setServerMode] = useState('TOY_RSA');
   const [modulusN, setModulusN] = useState(55);
@@ -57,6 +58,7 @@ export default function App() {
     api
       .getPublicKey()
       .then((res) => {
+        setBackendStatus('ready');
         setPublicKey(res.public_key);
         setServerMode(res.public_key.algorithm);
         if (res.public_key.n) setModulusN(res.public_key.n);
@@ -67,6 +69,7 @@ export default function App() {
         );
       })
       .catch((err) => {
+        setBackendStatus('offline');
         pushLog('ERROR', `Backend unreachable: ${err.message}`, 'error');
       });
   }, [pushLog]);
@@ -272,6 +275,7 @@ export default function App() {
     <div className="h-screen w-screen flex flex-col bg-[#0A0C0F] text-[#E6EDF3] overflow-hidden">
       {showWelcome && (
         <WelcomePage
+          backendStatus={backendStatus}
           onStartExit={() => setWorkbenchMounted(true)}
           onEnter={() => setShowWelcome(false)}
         />
@@ -284,10 +288,49 @@ export default function App() {
             setActiveTab={setActiveTab}
             serverMode={serverMode}
             modulusN={modulusN}
+            publicKey={publicKey}
             onToggleMode={(mode) => handleConfigure(mode, modulusN)}
             onChangeModulus={(n) => handleConfigure(serverMode, n)}
+            onShowWelcome={() => setShowWelcome(true)}
             busyConfig={busyConfig}
           />
+
+          {/* Compact Kill-Chain Pipeline Strip */}
+          <div className="h-[28px] shrink-0 bg-[#0A0C0F] border-b border-[#22262E] px-3 flex items-center justify-between font-mono text-[10px] select-none">
+            <div className="flex items-center gap-3 overflow-x-auto">
+              {[
+                { label: '1. VICTIM LOGIN', done: Boolean(session) },
+                { label: '2. WIRETAP CAPTURE', done: Boolean(session?.jwt) },
+                {
+                  label: serverMode === 'PQC_LATTICE' ? '3. SHOR BLOCKED (PQC)' : '3. SHOR KEY RECOVERY',
+                  done: Boolean(attackResult?.success),
+                  blocked: Boolean(attackResult?.blocked_by_pqc),
+                },
+                { label: '4. ADMIN JWT FORGED', done: Boolean(attackResult?.forged_jwt) },
+                { label: '5. VAULT HIJACKED (200 OK)', done: Boolean(transferResult?.ok) },
+              ].map((step, idx) => (
+                <div key={step.label} className="flex items-center gap-2 shrink-0">
+                  {idx > 0 && <span className="text-[#30363D]">→</span>}
+                  <span
+                    className={
+                      step.blocked
+                        ? 'text-[#10B981] font-semibold'
+                        : step.done
+                        ? idx >= 2
+                          ? 'text-[#F85149] font-semibold'
+                          : 'text-[#2F81F7] font-semibold'
+                        : 'text-[#6E7681]'
+                    }
+                  >
+                    {step.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <span className="hidden md:inline text-[#6E7681] tabular-nums">
+              {serverMode === 'PQC_LATTICE' ? 'ML-DSA Z_8380417[x]/(x^64+1)' : `TOY-RSA N=${modulusN}`}
+            </span>
+          </div>
 
           {activeTab === 'hijack' && (
             <LiveHijackTab
@@ -312,6 +355,7 @@ export default function App() {
               onAdminTransfer={handleAdminTransfer}
               onRunAttack={handleRunAttack}
               onInjectForgedJwt={handleInjectForgedJwt}
+              onInspectCircuit={() => setActiveTab('circuit')}
               onClearLogs={() => setLogs([])}
             />
           )}

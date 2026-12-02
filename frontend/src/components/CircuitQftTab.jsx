@@ -230,6 +230,56 @@ export default function CircuitQftTab({
           </div>
         </div>
       </div>
+
+      {/* Continued Fractions & Period Recovery Breakdown */}
+      {countsData.length > 0 && (
+        <div className="bg-[#111419] border border-[#22262E] rounded overflow-hidden">
+          <div className="h-9 px-3 border-b border-[#22262E] flex items-center justify-between">
+            <span className="font-mono text-[11px] font-semibold tracking-wider text-[#E6EDF3]">
+              CONTINUED FRACTIONS &amp; PHASE-TO-PERIOD CONVERGENTS (TOP 10 MEASURED STATES)
+            </span>
+            <span className="font-mono text-[10px] text-[#8B949E]">
+              Fraction(x / 2^n).limit_denominator(N)
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse font-mono text-[11px] tabular-nums">
+              <thead>
+                <tr className="border-b border-[#22262E] text-[#8B949E] bg-[#0A0C0F]">
+                  <th className="py-2 px-3 font-medium">State |x⟩</th>
+                  <th className="py-2 px-3 font-medium">Decimal</th>
+                  <th className="py-2 px-3 font-medium">Counts</th>
+                  <th className="py-2 px-3 font-medium">Prob</th>
+                  <th className="py-2 px-3 font-medium">Phase x/2^n</th>
+                  <th className="py-2 px-3 font-medium">Continued Fraction</th>
+                  <th className="py-2 px-3 font-medium">Candidate r</th>
+                  <th className="py-2 px-3 font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#22262E]/70">
+                {countsData.slice(0, 10).map((row) => (
+                  <tr key={row.bitstring} className="hover:bg-[#161B22]/60">
+                    <td className="py-1.5 px-3 text-[#E6EDF3]">|{row.bitstring}⟩</td>
+                    <td className="py-1.5 px-3 text-[#8B949E]">{row.decimal}</td>
+                    <td className="py-1.5 px-3 text-[#E6EDF3]">{row.count}</td>
+                    <td className="py-1.5 px-3 text-[#E6EDF3]">{(row.probability * 100).toFixed(2)}%</td>
+                    <td className="py-1.5 px-3 text-[#8B949E]">{row.phase}</td>
+                    <td className="py-1.5 px-3 text-[#2F81F7]">{row.fraction}</td>
+                    <td className="py-1.5 px-3 text-[#E6EDF3] font-semibold">{row.candidate_r}</td>
+                    <td className="py-1.5 px-3">
+                      {row.is_period_peak ? (
+                        <span className="text-[#10B981] font-semibold">PERIOD LOCK</span>
+                      ) : (
+                        <span className="text-[#6E7681]">HARMONIC / NOISE</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

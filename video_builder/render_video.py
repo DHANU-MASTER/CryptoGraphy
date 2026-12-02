@@ -22,8 +22,8 @@ EDGE_EXE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 CHROME_EXE = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 FPS = 60
-TOTAL_SECONDS = 60
-TOTAL_FRAMES = FPS * TOTAL_SECONDS  # 3600
+TOTAL_SECONDS = 120
+TOTAL_FRAMES = FPS * TOTAL_SECONDS  # 7200
 
 
 def main() -> None:
@@ -39,7 +39,7 @@ def main() -> None:
         "-f",
         "image2pipe",
         "-vcodec",
-        "png",
+        "mjpeg",
         "-framerate",
         str(FPS),
         "-i",
@@ -51,7 +51,7 @@ def main() -> None:
         "-preset",
         "medium",
         "-crf",
-        "16",
+        "15",
         "-pix_fmt",
         "yuv420p",
         "-r",
@@ -84,8 +84,8 @@ def main() -> None:
         for frame in range(TOTAL_FRAMES):
             t = frame / float(FPS)
             page.evaluate(f"window.setTimelineTime({t:.6f})")
-            png_bytes = page.screenshot(type="png")
-            proc.stdin.write(png_bytes)
+            img_bytes = page.screenshot(type="jpeg", quality=98)
+            proc.stdin.write(img_bytes)
             if frame % 300 == 0 or frame == TOTAL_FRAMES - 1:
                 elapsed = time.perf_counter() - t0
                 pct = ((frame + 1) / TOTAL_FRAMES) * 100.0

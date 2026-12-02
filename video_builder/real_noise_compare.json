@@ -1,0 +1,293 @@
+{
+  "n": 55,
+  "a": 2,
+  "shots": 1024,
+  "noise_level": 0.02,
+  "n_count": 8,
+  "m_target": 6,
+  "ideal_depth": 26,
+  "noisy_depth": 26,
+  "ideal_period_r": 20,
+  "bins": [
+    {
+      "bitstring": "00000000",
+      "decimal": 0,
+      "phase": 0.0,
+      "ideal_prob": 0.0449,
+      "noisy_prob": 0.0312,
+      "ideal_counts": 46,
+      "noisy_counts": 8,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "00001101",
+      "decimal": 13,
+      "phase": 0.0508,
+      "ideal_prob": 0.0557,
+      "noisy_prob": 0.0273,
+      "ideal_counts": 57,
+      "noisy_counts": 7,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "00011001",
+      "decimal": 25,
+      "phase": 0.0977,
+      "ideal_prob": 0.0137,
+      "noisy_prob": 0.0039,
+      "ideal_counts": 14,
+      "noisy_counts": 1,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "00011010",
+      "decimal": 26,
+      "phase": 0.1016,
+      "ideal_prob": 0.0312,
+      "noisy_prob": 0.0117,
+      "ideal_counts": 32,
+      "noisy_counts": 3,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "00100110",
+      "decimal": 38,
+      "phase": 0.1484,
+      "ideal_prob": 0.0273,
+      "noisy_prob": 0.0078,
+      "ideal_counts": 28,
+      "noisy_counts": 2,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "00100111",
+      "decimal": 39,
+      "phase": 0.1523,
+      "ideal_prob": 0.0098,
+      "noisy_prob": 0.0039,
+      "ideal_counts": 10,
+      "noisy_counts": 1,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "00110010",
+      "decimal": 50,
+      "phase": 0.1953,
+      "ideal_prob": 0.0029,
+      "noisy_prob": 0.0117,
+      "ideal_counts": 3,
+      "noisy_counts": 3,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "00110011",
+      "decimal": 51,
+      "phase": 0.1992,
+      "ideal_prob": 0.043,
+      "noisy_prob": 0.0156,
+      "ideal_counts": 44,
+      "noisy_counts": 4,
+      "is_period_peak": true
+    },
+    {
+      "bitstring": "01000000",
+      "decimal": 64,
+      "phase": 0.25,
+      "ideal_prob": 0.0596,
+      "noisy_prob": 0.0234,
+      "ideal_counts": 61,
+      "noisy_counts": 6,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "01001101",
+      "decimal": 77,
+      "phase": 0.3008,
+      "ideal_prob": 0.0391,
+      "noisy_prob": 0.0312,
+      "ideal_counts": 40,
+      "noisy_counts": 8,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "01011001",
+      "decimal": 89,
+      "phase": 0.3477,
+      "ideal_prob": 0.0146,
+      "noisy_prob": 0.0039,
+      "ideal_counts": 15,
+      "noisy_counts": 1,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "01011010",
+      "decimal": 90,
+      "phase": 0.3516,
+      "ideal_prob": 0.0215,
+      "noisy_prob": 0.0312,
+      "ideal_counts": 22,
+      "noisy_counts": 8,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "01100110",
+      "decimal": 102,
+      "phase": 0.3984,
+      "ideal_prob": 0.0225,
+      "noisy_prob": 0.0195,
+      "ideal_counts": 23,
+      "noisy_counts": 5,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "01110011",
+      "decimal": 115,
+      "phase": 0.4492,
+      "ideal_prob": 0.042,
+      "noisy_prob": 0.0117,
+      "ideal_counts": 43,
+      "noisy_counts": 3,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "10000000",
+      "decimal": 128,
+      "phase": 0.5,
+      "ideal_prob": 0.0537,
+      "noisy_prob": 0.0156,
+      "ideal_counts": 55,
+      "noisy_counts": 4,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "10001101",
+      "decimal": 141,
+      "phase": 0.5508,
+      "ideal_prob": 0.0537,
+      "noisy_prob": 0.0352,
+      "ideal_counts": 55,
+      "noisy_counts": 9,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "10011001",
+      "decimal": 153,
+      "phase": 0.5977,
+      "ideal_prob": 0.0146,
+      "noisy_prob": 0.0117,
+      "ideal_counts": 15,
+      "noisy_counts": 3,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "10011010",
+      "decimal": 154,
+      "phase": 0.6016,
+      "ideal_prob": 0.0195,
+      "noisy_prob": 0.0,
+      "ideal_counts": 20,
+      "noisy_counts": 0,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "10100110",
+      "decimal": 166,
+      "phase": 0.6484,
+      "ideal_prob": 0.0312,
+      "noisy_prob": 0.0352,
+      "ideal_counts": 32,
+      "noisy_counts": 9,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "10100111",
+      "decimal": 167,
+      "phase": 0.6523,
+      "ideal_prob": 0.0137,
+      "noisy_prob": 0.0117,
+      "ideal_counts": 14,
+      "noisy_counts": 3,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "10110011",
+      "decimal": 179,
+      "phase": 0.6992,
+      "ideal_prob": 0.04,
+      "noisy_prob": 0.0195,
+      "ideal_counts": 41,
+      "noisy_counts": 5,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "11000000",
+      "decimal": 192,
+      "phase": 0.75,
+      "ideal_prob": 0.0527,
+      "noisy_prob": 0.0078,
+      "ideal_counts": 54,
+      "noisy_counts": 2,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "11001101",
+      "decimal": 205,
+      "phase": 0.8008,
+      "ideal_prob": 0.043,
+      "noisy_prob": 0.0312,
+      "ideal_counts": 44,
+      "noisy_counts": 8,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "11011001",
+      "decimal": 217,
+      "phase": 0.8477,
+      "ideal_prob": 0.0127,
+      "noisy_prob": 0.0078,
+      "ideal_counts": 13,
+      "noisy_counts": 2,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "11011010",
+      "decimal": 218,
+      "phase": 0.8516,
+      "ideal_prob": 0.0322,
+      "noisy_prob": 0.0039,
+      "ideal_counts": 33,
+      "noisy_counts": 1,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "11100110",
+      "decimal": 230,
+      "phase": 0.8984,
+      "ideal_prob": 0.0215,
+      "noisy_prob": 0.0195,
+      "ideal_counts": 22,
+      "noisy_counts": 5,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "11100111",
+      "decimal": 231,
+      "phase": 0.9023,
+      "ideal_prob": 0.0166,
+      "noisy_prob": 0.0117,
+      "ideal_counts": 17,
+      "noisy_counts": 3,
+      "is_period_peak": false
+    },
+    {
+      "bitstring": "11110011",
+      "decimal": 243,
+      "phase": 0.9492,
+      "ideal_prob": 0.0586,
+      "noisy_prob": 0.0273,
+      "ideal_counts": 60,
+      "noisy_counts": 7,
+      "is_period_peak": false
+    }
+  ]
+}

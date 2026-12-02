@@ -56,6 +56,7 @@ export default function LiveHijackTab({
   onAdminTransfer,
   onRunAttack,
   onInjectForgedJwt,
+  onInspectCircuit,
   onClearLogs,
 }) {
   const [username, setUsername] = useState('alice.mercer');
@@ -129,12 +130,12 @@ export default function LiveHijackTab({
                   className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded border tabular-nums ${
                     activeRole === 'ADMIN'
                       ? 'bg-[#F85149]/15 border-[#F85149] text-[#F85149]'
-                      : 'bg-[#161B22] border-[#22262E] text-[#E6EDF3]'
+                      : 'bg-[#2F81F7]/15 border-[#2F81F7] text-[#2F81F7]'
                   }`}
                 >
                   {activeRole === 'ADMIN' && isHijacked
                     ? 'ROLE: ADMIN [HIJACKED]'
-                    : `ROLE: ${activeRole}`}
+                    : `ROLE: ${activeRole} | BALANCE: ₹${Number(session.balance || 500).toLocaleString('en-IN')}`}
                 </span>
               ) : (
                 <span className="font-mono text-[11px] text-[#6E7681]">UNAUTHENTICATED</span>
@@ -167,6 +168,11 @@ export default function LiveHijackTab({
                       ? `c_blocks = [${session.encrypted_vault_pin.ciphertext_blocks.join(', ')}]`
                       : `sealed_hex = ${session.encrypted_vault_pin?.ciphertext_hex || 'N/A'}`}
                   </div>
+                  {attackResult?.success && attackResult?.decrypted_secret && (
+                    <div className="mt-1.5 pt-1.5 border-t border-[#22262E] font-mono text-[11px] text-[#F85149] font-semibold tabular-nums">
+                      BREACHED BY SHOR (d={attackResult.recovered_d}): PIN = {attackResult.decrypted_secret}
+                    </div>
+                  )}
                 </div>
                 <div className="col-span-2 bg-[#161B22] border border-[#22262E] rounded p-2">
                   <div className="flex items-center justify-between">
@@ -265,8 +271,15 @@ export default function LiveHijackTab({
                   {transferResult.message}
                 </div>
                 {transferResult.audit && (
-                  <div className="pt-1 border-t border-[#F85149]/30 text-[10px] text-[#F85149]">
-                    AUDIT: {transferResult.audit.cryptographic_status} ({transferResult.audit.algorithm_verified})
+                  <div className="pt-1.5 border-t border-[#F85149]/30 text-[10px] space-y-1">
+                    <div className="text-[#10B981] font-semibold">
+                      AUDIT: {transferResult.audit.cryptographic_status} ({transferResult.audit.algorithm_verified})
+                    </div>
+                    {transferResult.audit.verification_details?.expected_h_blocks && (
+                      <div className="text-[#8B949E] break-all tabular-nums">
+                        h_blocks = [{transferResult.audit.verification_details.expected_h_blocks.join(', ')}] == pow(s_i, {publicKey?.e}, {publicKey?.n})
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -495,6 +508,13 @@ export default function LiveHijackTab({
                   >
                     <span>2. Inject Forged Admin JWT into Victim</span>
                     <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onInspectCircuit}
+                    className="w-full py-1.5 px-3 bg-[#161B22] hover:bg-[#1F252E] border border-[#22262E] text-[#8B949E] hover:text-[#E6EDF3] font-mono text-[11px] rounded cursor-pointer transition-colors"
+                  >
+                    Inspect Qiskit Circuit &amp; QFT Histogram →
                   </button>
                 </>
               ) : (

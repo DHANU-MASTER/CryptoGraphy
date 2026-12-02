@@ -8,8 +8,10 @@ export default function TopBar({
   setActiveTab,
   serverMode,
   modulusN,
+  publicKey,
   onToggleMode,
   onChangeModulus,
+  onShowWelcome,
   busyConfig,
 }) {
   const [customN, setCustomN] = useState('');
@@ -42,12 +44,17 @@ export default function TopBar({
   return (
     <header className="h-[44px] shrink-0 bg-[#111419] border-b border-[#22262E] px-3 flex items-center justify-between gap-3 select-none">
       {/* Left Brand */}
-      <div className="flex items-center gap-2.5 min-w-0">
+      <button
+        type="button"
+        onClick={onShowWelcome}
+        className="flex items-center gap-2.5 min-w-0 hover:opacity-85 transition-opacity cursor-pointer"
+        title="Return to CryptoGraphy overview"
+      >
         <div className="w-2 h-2 rounded-full bg-[#2F81F7] shrink-0" />
         <span className="font-mono text-xs font-semibold tracking-wider text-[#E6EDF3] truncate">
-          Q-FORGE // QUANTUM JWT CRYPTANALYSIS
+          CryptoGraphy // QUANTUM JWT CRYPTANALYSIS
         </span>
-      </div>
+      </button>
 
       {/* Center Tab Switcher */}
       <nav className="flex items-center bg-[#0A0C0F] border border-[#22262E] rounded p-0.5 gap-0.5">
@@ -99,6 +106,11 @@ export default function TopBar({
               </option>
             )}
           </select>
+          {!isPqc && publicKey?.e && (
+            <span className="hidden md:inline font-mono text-[10px] text-[#6E7681] pl-1 border-l border-[#22262E] tabular-nums">
+              e={publicKey.e}
+            </span>
+          )}
         </div>
 
         <form onSubmit={handleCustomSubmit} className="hidden xl:flex items-center gap-1">
@@ -131,12 +143,12 @@ export default function TopBar({
           {isPqc ? (
             <>
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>[PATCHED: PQC LATTICE]</span>
+              <span>PATCHED: PQC LATTICE (FIPS 204)</span>
             </>
           ) : (
             <>
               <ShieldAlert className="w-3.5 h-3.5" />
-              <span>[VULNERABLE: TOY-RSA]</span>
+              <span>VULNERABLE: TOY-RSA</span>
             </>
           )}
         </button>
